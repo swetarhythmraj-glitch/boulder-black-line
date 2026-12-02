@@ -76,6 +76,12 @@ input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1.5px 
 .status.go{background:var(--green-bg);color:var(--green)}
 .mini-btn{min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:13.5px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
 .mini-btn:active{transform:scale(.96)}
+.mini-btn.danger-btn{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+.del-zone{flex:1 1 100%;margin-top:4px;border-top:1px solid var(--line);padding-top:10px}
+.del-confirm{border:1px solid var(--red);background:var(--red-bg);border-radius:12px;padding:12px 14px;margin-top:10px}
+.del-confirm p{margin:0 0 10px;font-size:14.5px;font-weight:600}
+.del-confirm .del-actions{display:flex;gap:10px;flex-wrap:wrap}
+.del-err{color:var(--red);font-weight:600;font-size:14px;margin:10px 0 0}
 .note{background:var(--amber-soft);border-radius:14px;padding:16px 18px;margin-top:20px;color:var(--ink);font-size:14.5px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .panel h3{font-size:19px;margin-bottom:14px}
@@ -451,7 +457,7 @@ select.assign-sel{width:auto;min-height:44px;padding:8px 10px;font-size:13.5px;f
     <h3>Boulder Black Line</h3>
     <p style="margin:0">Private SUV rides in the Denver metro. Call <a href="tel:+17203264652">(720) 326-4652</a> or email <a href="mailto:boulderblack1@gmail.com">boulderblack1@gmail.com</a>.</p>
     <p class="fine">Owner page. This page has its own address and its own sign in, and it is not linked from the rider site.<br><a href="/index.html">Home</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/terms.html">Terms of Service</a></p>
-    <p class="fine build-line">Build 24 · v2026.11.26-build24 · 2026-11-26</p>
+    <p class="fine build-line">Build 25 · v2026.12.01-build25 · 2026-12-01</p>
   </div>
 </footer>
 
@@ -642,7 +648,15 @@ function renderLive(bookings){
     if(b.kind!=="quote")actions+=bkTextButtons(b,"data-lcopy");
     if(b.kind!=="quote"&&(b.driverId||b.driverName))actions+='<button class="mini-btn" type="button" data-lcopyrider="'+escHtml(b.id||"")+'">Copy rider details</button>';
     if(b.kind!=="quote"&&(b.driverId||b.driverName)){var dh=bkDriverSmsHref(b);if(dh)actions+='<a class="mini-btn" href="'+escHtml(dh)+'">Text driver</a>';}
-    return '<div class="owner-row"><div class="info"><b>'+title+'</b><span>'+sub+'</span></div><div class="row-actions">'+actions+"</div></div>";
+    var delZone="";
+    if(b.kind!=="quote"){
+      delZone='<div class="del-zone"><button class="mini-btn danger-btn" type="button" data-ldel="'+escHtml(b.id||"")+'">Delete</button>'
+        +'<div class="del-confirm" data-ldelbox="'+escHtml(b.id||"")+'" hidden><p>Delete booking '+escHtml(b.code||"")+' \u2014 '+escHtml(b.riderName||"Rider")+' permanently? This cannot be undone.</p>'
+        +'<div class="del-actions"><button class="mini-btn danger-btn" type="button" data-ldelyes="'+escHtml(b.id||"")+'">Delete permanently</button>'
+        +'<button class="mini-btn" type="button" data-ldelno="'+escHtml(b.id||"")+'">Keep booking</button></div>'
+        +'<p class="del-err" data-ldelerr="'+escHtml(b.id||"")+'" hidden></p></div></div>';
+    }
+    return '<div class="owner-row"><div class="info"><b>'+title+'</b><span>'+sub+'</span></div><div class="row-actions">'+actions+"</div>"+delZone+"</div>";
   }).join("");
   box.querySelectorAll("[data-ladv]").forEach(function(btn){btn.addEventListener("click",function(){
     var id=btn.getAttribute("data-ladv"),cur=btn.getAttribute("data-status");
@@ -671,6 +685,33 @@ function renderLive(bookings){
       if(res&&res.assigned)showAssignResult(res);
       loadCentral(true);
     },function(){loadCentral(true)});
+  })});
+  /* Delete (2026-12-01): every live booking card, every status. The
+     first tap only opens the in-card confirm — nothing is sent until
+     "Delete permanently" is tapped. Success refreshes the list from
+     the server; failure keeps the card and shows the error on it. */
+  box.querySelectorAll("[data-ldel]").forEach(function(btn){btn.addEventListener("click",function(){
+    var card=btn.closest(".owner-row");if(!card)return;
+    var cbox=card.querySelector("[data-ldelbox]");if(cbox)cbox.hidden=false;
+    btn.hidden=true;
+  })});
+  box.querySelectorAll("[data-ldelno]").forEach(function(btn){btn.addEventListener("click",function(){
+    var card=btn.closest(".owner-row");if(!card)return;
+    var cbox=card.querySelector("[data-ldelbox]");if(cbox)cbox.hidden=true;
+    var del=card.querySelector("[data-ldel]");if(del)del.hidden=false;
+  })});
+  box.querySelectorAll("[data-ldelyes]").forEach(function(btn){btn.addEventListener("click",function(){
+    var id=btn.getAttribute("data-ldelyes");
+    if(typeof window.__bblCall!=="function")return;
+    var card=btn.closest(".owner-row");
+    var errEl=card?card.querySelector("[data-ldelerr]"):null;
+    btn.disabled=true;
+    window.__bblCall("bblDeleteBooking",centralPayload({bookingId:id})).then(function(){
+      loadCentral(true);
+    },function(err){
+      btn.disabled=false;
+      if(errEl){errEl.textContent=(err&&err.message)||"That delete did not go through. The booking is still there.";errEl.hidden=false;}
+    });
   })});
 }
 function showAssignResult(res){
@@ -2333,7 +2374,7 @@ function scOpenEdit(bk) {
      and the rider-side booking mirror below stay on the local
      demo store. */
   var BBL_FN_BASE = "https://us-central1-blackcarservice4u-57d2a.cloudfunctions.net/";
-  var BBL_LIVE_FNS = { bblListBookings: 1, bblListDrivers: 1, bblSaveDriver: 1, bblDeleteDriver: 1, bblAssignDriver: 1, bblSetBookingStatus: 1, bblChangeOwnerCode: 1, bblCheckCode: 1, bblSetSupportCode: 1, bblCheckGateCode: 1, bblSetGateCode: 1, bblAdminCreateBooking: 1, bblUpdateBooking: 1, bblEndSession: 1, bblAccessHistory: 1 };
+  var BBL_LIVE_FNS = { bblListBookings: 1, bblListDrivers: 1, bblSaveDriver: 1, bblDeleteDriver: 1, bblAssignDriver: 1, bblSetBookingStatus: 1, bblChangeOwnerCode: 1, bblCheckCode: 1, bblSetSupportCode: 1, bblCheckGateCode: 1, bblSetGateCode: 1, bblAdminCreateBooking: 1, bblUpdateBooking: 1, bblEndSession: 1, bblAccessHistory: 1, bblDeleteBooking: 1 };
   function bblFnCall(name, data) {
     var code = "";
     try { code = localStorage.getItem("bbl_owner_gate_v1") || sessionStorage.getItem("bbl_owner_gate_v1") || ""; } catch (e) {}
