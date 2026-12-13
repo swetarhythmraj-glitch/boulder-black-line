@@ -80,3 +80,14 @@
   for = "/bbl-fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Coverage page is owner-only (sign-in gated): keep it out of search
+[[headers]]
+  for = "/coverage"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/coverage.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

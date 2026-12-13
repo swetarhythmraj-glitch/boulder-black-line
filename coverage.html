@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <title>Coverage map: Boulder Black Line</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="See where Boulder Black Line picks up and drops off: the Denver metro coverage map with covered ZIP codes, flat-fare towns, and venue zones.">
 <link rel="stylesheet" href="assets/bbl-coverage/leaflet.css" />
 <style>  *{box-sizing:border-box}
@@ -519,13 +520,13 @@
   document.getElementById("copyBtn").addEventListener("click", function(){
     var removed = removedZips();
     var added = addedZips();
-    var text = "RideWave coverage: my final ZIP list:\n"
+    var text = "Boulder Black Line coverage: final ZIP list:\n"
       + greenZips().join(", ") + "\n"
       + "Removed from shipped coverage: " + (removed.length ? removed.map(cityLabel).join(", ") : "none") + "\n"
       + "Added: " + (added.length ? added.map(cityLabel).join(", ") : "none");
     var msg = document.getElementById("copyMsg");
     function copied(){
-      msg.textContent = "Copied ✓. Paste it into your chat with Muse.";
+      msg.textContent = "Copied ✓.";
       setTimeout(function(){ msg.textContent = ""; }, 4000);
     }
     function fallback(){

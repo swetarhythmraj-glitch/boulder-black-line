@@ -3,5 +3,7 @@ User-agent: *
 Allow: /
 Disallow: /owner.html
 Disallow: /owner
+Disallow: /coverage.html
+Disallow: /coverage
 
 Sitemap: https://boulderblack.com/sitemap.xml
