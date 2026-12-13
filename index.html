@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <meta name="apple-mobile-web-app-title" content="Boulder Black Line">
-<title>Boulder Black Car Service | DIA Airport & Private SUV Rides</title>
+<title>Boulder Black Line | Black Car Service & DIA Airport Rides</title>
 <link rel="stylesheet" href="bbl-fonts.css">
 <script>try{if(new URLSearchParams(location.search).get("look")==="app")document.documentElement.classList.add("look-app");}catch(e){}</script>
 <!-- Fresh load always starts at the top (user, 2026-11-17): iOS Safari restores the previous scroll position on reload, which landed the page mid-form (header cut, map cropped). No page code scrolls or focuses anything at load — audited 2026-11-17 — so the fix is to opt out of restoration and reset to 0. -->
@@ -1017,7 +1017,7 @@ body.qpage.bk-on .qhero .q-fare .q-amt{font-size:27px}
 body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
 </style>
 <style>.skip-link{position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 10px 0;font-weight:700}.skip-link:focus{left:0}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="Boulder Black Line"><meta property="og:title" content="Boulder Black Car Service | DIA Airport & Private SUV Rides"><meta property="og:description" content="Boulder's black car service for DIA airport rides and trips around the Denver metro. Flat fares and a local owner-driver. Call (720) 326-4652."><meta property="og:url" content="https://boulderblack.com/"><meta property="og:image" content="https://boulderblack.com/icon-512.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Boulder Black Car Service | DIA Airport & Private SUV Rides"><meta name="twitter:description" content="Boulder's black car service for DIA airport rides and trips around the Denver metro. Flat fares and a local owner-driver. Call (720) 326-4652."><meta name="twitter:image" content="https://boulderblack.com/icon-512.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Boulder Black Line"><meta property="og:title" content="Boulder Black Line | Black Car Service & DIA Airport Rides"><meta property="og:description" content="Boulder's black car service for DIA airport rides and trips around the Denver metro. Flat fares and a local owner-driver. Call (720) 326-4652."><meta property="og:url" content="https://boulderblack.com/"><meta property="og:image" content="https://boulderblack.com/bbl-suv-1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="800"><meta property="og:image:alt" content="Black Cadillac Escalade at a Colorado mountain overlook"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Boulder Black Line | Black Car Service & DIA Airport Rides"><meta name="twitter:description" content="Boulder's black car service for DIA airport rides and trips around the Denver metro. Flat fares and a local owner-driver. Call (720) 326-4652."><meta name="twitter:image" content="https://boulderblack.com/bbl-suv-1.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1300,7 +1300,7 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
       <div><h3>Good to know</h3><p>Licensed &amp; insured, LLC #LL04950<br>A locally owned Boulder business. Rides are first booked, first served.<br>Airport pickups include flight tracking.</p></div>
     </div>
     <div class="fine">© 2026 Boulder Black Line <a href="/index.html">Home</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/owner.html">Admin</a></div>
-    <div class="fine build-line">Build 26 · v2026.11.27-build26 · 2026-11-27</div>
+    <div class="fine build-line">Build 27 · v2026.12.13-build27 · 2026-12-13</div>
   </div>
 </footer>
 
@@ -1392,6 +1392,13 @@ function priceRoute(miles, p, d) {
 
 /* ---------- map and route state ---------- */
 var mapsReady = false;
+/* mapsDown (2026-12-13): Google Maps failed (blocked, key refused,
+   or never loaded). The address boxes become plain typing fields and
+   point-to-point fares are marked "to be confirmed" so a booking can
+   still go through instead of the rider being stuck. */
+var mapsDown = false;
+var QZ_ADDR_PH = { qPickup: "Pickup location", qDropoff: "Where to?", qStop: "Add a stop" };
+function fareTbc() { return mapsDown && !!ROUTE_SERVICES[state.service]; }
 var gMap = null, qzMap = null, dirRenderer = null, mkA = null, mkB = null;
 var placeById = { qPickup: null, qDropoff: null, qStop: null };
 var routeQuote = null; /* {fromText, toText, stopText, miles, mins, fare, hasAirport} */
@@ -1537,6 +1544,11 @@ function refreshWidgetFare() {
   if (pricingBroken) {
     el.hidden = false;
     el.innerHTML = 'Prices could not load on this copy of the page. <a href="index.html" style="color:inherit;font-weight:700;text-decoration:underline">Tap to reload the page</a>';
+    return;
+  }
+  if (fareTbc()) {
+    if ($("qPickup").value.trim() && $("qDropoff").value.trim()) { el.hidden = false; el.textContent = "Fare to be confirmed. We'll text you your fare before the ride."; }
+    else { el.hidden = true; el.textContent = ""; }
     return;
   }
   var svc = state.service;
@@ -1760,6 +1772,7 @@ function routeWidget() {
 }
 function widgetRouteReady() {
   if (!ROUTE_SERVICES[state.service]) return true;
+  if (mapsDown) return true;
   if (quoteMatches(routeQuote, $("qPickup").value, $("qDropoff").value)) return !routeQuote.openCountry;
   if (quoteMatches(geoQuote, $("qPickup").value, $("qDropoff").value)) return !geoQuote.openCountry && geoQuote.fare != null;
   return false;
@@ -1771,6 +1784,7 @@ function widgetRouteReady() {
    admin-request gate is a decision, not a wait. */
 function routePending() {
   if (!ROUTE_SERVICES[state.service]) return false;
+  if (mapsDown) return false;
   if (!placeById.qPickup || !placeById.qDropoff) return false;
   if (routeFailed) return false;
   if (quoteMatches(routeQuote, $("qPickup").value, $("qDropoff").value)) return false;
@@ -1823,12 +1837,12 @@ function gfGateOpen() {
 }
 function gfWidgetValid(id) {
   var el = $(id); if (!el) return false;
-  if (id === "qPickup") return state.service === "hourly" ? !!el.value.trim() : !!placeById.qPickup;
+  if (id === "qPickup") return (state.service === "hourly" || mapsDown) ? !!el.value.trim() : !!placeById.qPickup;
   if (id === "qDropoff") {
     if (gfGateOpen()) return false;
-    return state.service === "hourly" ? !!el.value.trim() : !!placeById.qDropoff;
+    return (state.service === "hourly" || mapsDown) ? !!el.value.trim() : !!placeById.qDropoff;
   }
-  if (id === "qStop") return !!placeById.qStop;
+  if (id === "qStop") return mapsDown ? !!el.value.trim() : !!placeById.qStop;
   if (id === "qDate" || id === "qTime" || id === "qDiaSide") return !!el.value;
   return false;
 }
@@ -2483,8 +2497,9 @@ function updatePrice() {
   else if (gq && gq.mountain) { meta += ", " + ((gq.mountain.name === "Colorado Springs" || gq.mountain.name === "Fort Collins" || gq.mountain.name === "Castle Rock" || gq.mountain.name === "Evergreen" || gq.mountain.name === "Loveland") ? "Flat fare" : "Mountain fare") + ": " + gq.mountain.name + ", flat $" + fmtMoney(gq.mountain.amount); }
   else if (gq && gq.stadium) { meta += ", Stadium fare: " + gq.stadium.name + ", flat $200"; }
   var unpriced = !!ROUTE_SERVICES[state.service] && !rq && !(gq && gq.fare != null) && !routeFailed && mapsReady;
-  var amtTxt = unpriced ? "Not priced yet" : ("$" + fmtMoney(state.price));
-  var metaTxt = unpriced ? "Your fare is set once your route is priced. Go back and pick your addresses from the list." : meta;
+  var tbc = fareTbc() && !rq && !(gq && gq.fare != null);
+  var amtTxt = tbc ? "Fare to be confirmed" : unpriced ? "Not priced yet" : ("$" + fmtMoney(state.price));
+  var metaTxt = tbc ? meta + ". The map did not load, so we'll text you your fare before the ride." : unpriced ? "Your fare is set once your route is priced. Go back and pick your addresses from the list." : meta;
   ps.innerHTML = '<div class="sum-top"><div><span class="sum-lbl">Flat total</span><b class="sum-amt">' + amtTxt + '</b></div><div class="sum-svc">' + s.name + '</div></div><div class="sum-route">' + escHtml(shortPlace(bk.pickup, "qPickup")) + ' to ' + escHtml(shortPlace(bk.dropoff, "qDropoff")) + '</div><div class="sum-meta">' + escHtml(metaTxt) + '</div>';
   rs.innerHTML = '<b>' + amtTxt + '</b>, ' + escHtml(shortPlace(bk.pickup, "qPickup")) + ' to ' + escHtml(shortPlace(bk.dropoff, "qDropoff")) + ', ' + escHtml(fmtDate(bk.date) + (bk.time ? ", " + fmtTime(bk.time) : ""));
 }
@@ -2622,7 +2637,7 @@ $("confirmBtn").addEventListener("click", function () {
     mode: state.service === "hourly" ? "hourly" : "point-to-point",
     passengers: parseInt($("bPax").value, 10) || 1,
     bags: bagsVal(),
-    notes: ($("bNotes").value || "").trim(),
+    notes: ((fareTbc() && !rq ? "FARE TO BE CONFIRMED (map did not load for the rider; text them the fare). " : "") + ($("bNotes").value || "").trim()).trim(),
     fare: state.price,
     miles: rq ? rq.miles : null,
     mins: rq ? rq.mins : null,
@@ -2671,8 +2686,10 @@ $("confirmBtn").addEventListener("click", function () {
   if (rec.airline) rows.push(["Airline", rec.airline]);
   if (rec.airlineDropoff) rows.push(["Drop off airline", rec.airlineDropoff]);
   rows.push(["Passengers", String(rec.passengers)]);
-  if (rec.fare != null) rows.push(["Your fare", "$" + fmtMoney(rec.fare) + (rec.miles != null ? " (" + rec.miles.toFixed(1) + " mi)" : "")]);
-  if (rec.notes) rows.push(["Notes", rec.notes]);
+  if (fareTbc() && !rq) rows.push(["Your fare", "To be confirmed by text"]);
+  else if (rec.fare != null) rows.push(["Your fare", "$" + fmtMoney(rec.fare) + (rec.miles != null ? " (" + rec.miles.toFixed(1) + " mi)" : "")]);
+  var riderNotes = ($("bNotes").value || "").trim();
+  if (riderNotes) rows.push(["Notes", riderNotes]);
   $("qSummary").innerHTML = rows.map(function (r) { return "<div class='srow'><span>" + escHtml(r[0]) + "</span><b>" + escHtml(r[1]) + "</b></div>"; }).join("");
   $("confCode").textContent = code;
   $("riderMsg").textContent = "Boulder Black Line: You are booked " + fmtDate(rec.date) + ", " + fmtTime(rec.time) + ", " + shortPlace(rec.pickup, "qPickup") + " to " + shortPlace(rec.dropoff, "qDropoff") + ". Questions? Call (720) 326-4652.";
@@ -2722,12 +2739,39 @@ $("bookAnother").addEventListener("click", function () {
 });
 
 /* ---------- maps load ---------- */
-function qzMapsFailed() {
-  if (mapsReady) return;
+function qzMapsFailed(auth) {
+  if (mapsDown) return;
+  /* A refused key reports through gm_authFailure AFTER the init
+     callback already set mapsReady, so that path must still run. */
+  if (mapsReady && !auth) return;
+  mapsDown = true; mapsReady = false;
   var qmn = $("qMapNote");
-  if (qmn) { qmn.textContent = "Map could not load."; qmn.classList.add("qmap-failed"); }
+  if (qmn) {
+    qmn.textContent = "Map unavailable. Type your addresses and we'll confirm your fare by text.";
+    qmn.classList.add("qmap-failed");
+    qmn.style.display = ""; qmn.style.padding = "0 18px"; qmn.style.textAlign = "center"; qmn.style.lineHeight = "1.4";
+  }
+  var qm = $("qMap"); if (qm) qm.style.visibility = "hidden";
+  function unlock() {
+    ["qPickup", "qDropoff", "qStop"].forEach(function (id) {
+      var el = $(id); if (!el) return;
+      el.disabled = false; el.removeAttribute("disabled");
+      el.classList.remove("gm-err-autocomplete");
+      el.style.backgroundImage = "";
+      el.setAttribute("placeholder", QZ_ADDR_PH[id]);
+    });
+    var pcs = document.querySelectorAll(".pac-container");
+    for (var i = 0; i < pcs.length; i++) pcs[i].style.display = "none";
+  }
+  unlock();
+  /* Google re-marks the boxes a moment after the auth failure. */
+  setTimeout(unlock, 300); setTimeout(unlock, 1500);
+  ["qPickup", "qDropoff", "qStop"].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener("input", function () { refreshWidgetFare(); });
+  });
+  try { refreshWidgetFare(); } catch (e) {}
 }
-window.gm_authFailure = function () { qzMapsFailed(); };
+window.gm_authFailure = function () { qzMapsFailed(true); };
 function bindAc(id, key) {
   var inp = $(id); if (!inp) return;
   var ac = new google.maps.places.Autocomplete(inp, {
