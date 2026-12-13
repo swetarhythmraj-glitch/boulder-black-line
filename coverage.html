@@ -9,17 +9,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <title>Coverage map: Boulder Black Line</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="See where Boulder Black Line picks up and drops off: the Denver metro coverage map with covered ZIP codes, flat-fare towns, and venue zones.">
 <link rel="stylesheet" href="assets/bbl-coverage/leaflet.css" />
-<style>
-  *{box-sizing:border-box}
+<style>  *{box-sizing:border-box}
   html,body{height:100%;margin:0;padding:0}
   body{font-family: ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:#111827; background:#e5e7eb; overflow:hidden}
   button,[role="button"]{min-height:36px}
-
   #map{position:absolute;inset:0;z-index:0;background:#ddd}
-
-  /* Panel — always white / dark text per owner's readable-pages rule */
   .panel{
     position:absolute; z-index:1000;
     left:12px; top:12px;
@@ -34,11 +31,9 @@
   }
   .panel::-webkit-scrollbar{width:6px}
   .panel::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
-
   .eyebrow{font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; color:#6b7280; margin:0 0 4px}
   h1{font-size:22px; line-height:1.15; letter-spacing:-.02em; margin:0; font-weight:800; color:#0f172a}
   .subtitle{font-size:13.5px; line-height:1.5; color:#1f2937; margin:8px 0 0}
-
   .legend{display:flex; gap:8px; margin-top:12px}
   .legend-item{
     flex:1; display:flex; align-items:center; gap:8px;
@@ -48,7 +43,6 @@
   .legend-swatch{width:22px; height:22px; border-radius:6px; flex-shrink:0}
   .swatch-green{background:#4ade80; border:2px solid #15803d}
   .swatch-white{background:#ffffff; border:2px solid #6b7280}
-
   .actions{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
   .btn{
     appearance:none; border:1px solid #111827; background:#111827; color:#fff;
@@ -57,7 +51,6 @@
   .btn.secondary{background:#fff; color:#111827; border-color:#9ca3af}
   .btn.green{background:#15803d; border-color:#14532d}
   .btn:active{transform:scale(.98)}
-
   .count-box{
     margin-top:14px; background:#f0fdf4; border:1.5px solid #16a34a; border-radius:12px; padding:12px;
     text-align:center;
@@ -65,7 +58,6 @@
   .count-big{font-size:30px; font-weight:900; color:#14532d; line-height:1}
   .count-label{font-size:13px; font-weight:700; color:#14532d; margin-top:4px}
   .count-sub{font-size:12px; color:#166534; margin-top:2px}
-
   .section-label{font-size:11px; letter-spacing:.07em; text-transform:uppercase; font-weight:800; color:#6b7280; margin:16px 0 6px}
   .change-list{font-size:13.5px; line-height:1.65; color:#111827; font-weight:600; word-break:break-word}
   .change-list .zip-line{padding:2px 0; border-bottom:1px solid #f3f4f6}
@@ -73,21 +65,16 @@
   .change-empty{font-size:13px; line-height:1.5; color:#4b5563}
   .removed-box{background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:10px 12px}
   .added-box{background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:10px 12px}
-
   .copy-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; align-items:center}
   .copy-msg{font-size:13px; font-weight:800; color:#14532d}
-
   .session-note{
     margin-top:12px; background:#fffbeb; border:1.5px solid #f59e0b; border-radius:12px; padding:11px 12px;
     font-size:13px; line-height:1.5; color:#78350f;
   }
   .session-note strong{color:#92400e}
-
   .fare-note{font-size:12.5px; line-height:1.55; color:#374151; margin-top:12px}
   .footer-note{font-size:11.5px; line-height:1.5; color:#6b7280; margin-top:10px; border-top:1px solid #f3f4f6; padding-top:10px}
-
   [hidden]{display:none !important}
-
   .zip-label{
     background:transparent; border:none; box-shadow:none;
     font-size:12px; font-weight:800; color:#111827; letter-spacing:.02em;
@@ -99,8 +86,6 @@
   #editBtn.editing{background:#b45309; color:#fff; border-color:#92400e}
   .mode-note{font-size:13px; font-weight:700; color:#374151; margin:10px 0 0}
   .zip-toggle:not(.is-on){background:#ffffff; color:#6b7280; border-color:#9ca3af}
-
-  /* Venue stars */
   .venue-legend{
     margin-top:8px; display:flex; align-items:center; gap:2px;
     font-size:13px; font-weight:700; color:#111827; line-height:1.4;
@@ -120,8 +105,6 @@
   .pop-venue-name{font-size:15px; font-weight:900; line-height:1.15; color:#111827}
   .pop-venue-price{font-size:13px; font-weight:800; color:#14532d; margin-top:5px; background:#f0fdf4; border:1.5px solid #16a34a; border-radius:8px; padding:5px 7px}
   .pop-venue-rule{font-size:11px; line-height:1.4; color:#1f2937; margin-top:5px; text-align:left}
-
-  /* Mountain town price tags + purple areas */
   .mountain-legend{
     margin-top:6px; display:flex; align-items:center; gap:2px;
     font-size:13px; font-weight:700; color:#111827; line-height:1.4;
@@ -139,11 +122,8 @@
   .pop-mountain-name{font-size:15px; font-weight:900; line-height:1.15; color:#111827}
   .pop-mountain-price{font-size:13px; font-weight:800; color:#581c87; margin-top:5px; background:#faf5ff; border:1.5px solid #7c3aed; border-radius:8px; padding:5px 7px}
   .pop-mountain-rule{font-size:11px; line-height:1.4; color:#1f2937; margin-top:5px; text-align:left}
-
-  /* Mobile collapse toggle */
   .collapse-btn{display:none}
   @media (max-width:640px){
-    /* Bottom sheet on phones: the top of the map stays visible and tappable */
     .panel{left:8px; top:auto; bottom:8px; width:calc(100vw - 16px); padding:14px 14px 12px; max-height:52dvh}
     .panel.collapsed{max-height:none}
     .panel.collapsed .collapsible{display:none}
@@ -153,8 +133,6 @@
     }
     h1{font-size:20px}
   }
-
-  /* Tap popup — compact ZIP + city (staged Nov 22, 2026: ~70% of the original size) */
   .leaflet-popup-content-wrapper{border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.25)}
   .leaflet-popup-content{margin:7px 8px; font-family:inherit; min-width:150px; text-align:center}
   .pop-zip{font-size:22px; font-weight:900; line-height:1; color:#111827; letter-spacing:.01em}
@@ -164,8 +142,7 @@
   .pop-state.out{background:#f3f4f6; color:#374151; border:1.5px solid #6b7280}
   .pop-hint{font-size:10.5px; color:#4b5563; margin-top:5px; line-height:1.35}
   .leaflet-control-zoom a{width:36px !important; height:36px !important; line-height:36px !important}
-  .leaflet-control-attribution{font-size:10px; background:rgba(255,255,255,.85) !important}
-</style>
+  .leaflet-control-attribution{font-size:10px; background:rgba(255,255,255,.85) !important}</style>
 <style>.skip-link{position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 10px 0;font-weight:700}.skip-link:focus{left:0}</style>
 <link rel="canonical" href="https://boulderblack.com/coverage">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Boulder Black Line"><meta property="og:title" content="Coverage map: Boulder Black Line"><meta property="og:description" content="See where Boulder Black Line picks up and drops off: the Denver metro coverage map with covered ZIP codes, flat-fare towns, and venue zones."><meta property="og:url" content="https://boulderblack.com/coverage"><meta property="og:image" content="https://boulderblack.com/icon-512.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Coverage map: Boulder Black Line"><meta name="twitter:description" content="See where Boulder Black Line picks up and drops off: the Denver metro coverage map with covered ZIP codes, flat-fare towns, and venue zones."><meta name="twitter:image" content="https://boulderblack.com/icon-512.png">
@@ -250,25 +227,19 @@
 
 <script>
   window.__startCoverage = function(){
-  // ——— Shipped live coverage — the owner's 124 ZIPs, live Nov 22, 2026 (v3.10.2111 + backend). This list IS the default; no circle or box test. ———
   var SHIPPED_ZIP_LIST = ["80002","80003","80004","80005","80007","80010","80011","80012","80013","80014","80015","80016","80017","80018","80019","80020","80021","80022","80023","80024","80025","80026","80027","80030","80031","80033","80045","80108","80110","80111","80112","80113","80120","80121","80122","80123","80124","80125","80126","80127","80128","80129","80130","80131","80134","80137","80138","80202","80203","80204","80205","80206","80207","80209","80210","80211","80212","80214","80215","80216","80218","80219","80220","80221","80222","80223","80224","80226","80227","80228","80229","80230","80231","80232","80233","80234","80235","80236","80237","80238","80239","80241","80246","80247","80249","80260","80264","80290","80293","80294","80301","80302","80303","80304","80305","80310","80401","80403","80419","80427","80433","80439","80453","80454","80457","80465","80471","80501","80503","80504","80514","80516","80520","80530","80542","80544","80601","80602","80603","80621","80623","80640","80642","80651"];
   var SHIPPED_ZIPS = {};
   SHIPPED_ZIP_LIST.forEach(function(z){ SHIPPED_ZIPS[z] = true; });
-
-  // ZIP -> primary city, joined from a public US ZIP codes dataset (city + state) onto the Census ZCTA polygons by ZIP.
   var ZIP_CITY = {"80002":"Arvada, CO","80003":"Arvada, CO","80004":"Arvada, CO","80005":"Arvada, CO","80007":"Arvada, CO","80010":"Aurora, CO","80011":"Aurora, CO","80012":"Aurora, CO","80013":"Aurora, CO","80014":"Aurora, CO","80015":"Aurora, CO","80016":"Aurora, CO","80017":"Aurora, CO","80018":"Aurora, CO","80019":"Aurora, CO","80020":"Broomfield, CO","80021":"Broomfield, CO","80022":"Commerce City, CO","80023":"Thornton, CO","80024":"Dupont, CO","80025":"Eldorado Springs, CO","80026":"Lafayette, CO","80027":"Louisville, CO","80030":"Westminster, CO","80031":"Westminster, CO","80033":"Wheat Ridge, CO","80045":"Aurora, CO","80102":"Bennett, CO","80104":"Castle Rock, CO","80105":"Deer Trail, CO","80106":"Elbert, CO","80107":"Elizabeth, CO","80108":"Castle Rock, CO","80109":"Castle Rock, CO","80110":"Englewood, CO","80111":"Englewood, CO","80112":"Englewood, CO","80113":"Englewood, CO","80116":"Franktown, CO","80117":"Kiowa, CO","80118":"Larkspur, CO","80120":"Littleton, CO","80121":"Littleton, CO","80122":"Littleton, CO","80123":"Littleton, CO","80124":"Littleton, CO","80125":"Littleton, CO","80126":"Littleton, CO","80127":"Littleton, CO","80128":"Littleton, CO","80129":"Littleton, CO","80130":"Littleton, CO","80131":"Louviers, CO","80132":"Monument, CO","80133":"Palmer Lake, CO","80134":"Parker, CO","80135":"Sedalia, CO","80136":"Strasburg, CO","80137":"Watkins, CO","80138":"Parker, CO","80202":"Denver, CO","80203":"Denver, CO","80204":"Denver, CO","80205":"Denver, CO","80206":"Denver, CO","80207":"Denver, CO","80209":"Denver, CO","80210":"Denver, CO","80211":"Denver, CO","80212":"Denver, CO","80214":"Denver, CO","80215":"Denver, CO","80216":"Denver, CO","80218":"Denver, CO","80219":"Denver, CO","80220":"Denver, CO","80221":"Denver, CO","80222":"Denver, CO","80223":"Denver, CO","80224":"Denver, CO","80226":"Denver, CO","80227":"Denver, CO","80228":"Denver, CO","80229":"Denver, CO","80230":"Denver, CO","80231":"Denver, CO","80232":"Denver, CO","80233":"Denver, CO","80234":"Denver, CO","80235":"Denver, CO","80236":"Denver, CO","80237":"Denver, CO","80238":"Denver, CO","80239":"Denver, CO","80241":"Denver, CO","80246":"Denver, CO","80247":"Denver, CO","80249":"Denver, CO","80260":"Denver, CO","80264":"Denver, CO","80290":"Denver, CO","80293":"Denver, CO","80294":"Denver, CO","80301":"Boulder, CO","80302":"Boulder, CO","80303":"Boulder, CO","80304":"Boulder, CO","80305":"Boulder, CO","80310":"Boulder, CO","80401":"Golden, CO","80403":"Golden, CO","80419":"Golden, CO","80420":"Alma, CO","80421":"Bailey, CO","80422":"Black Hawk, CO","80423":"Bond, CO","80424":"Breckenridge, CO","80425":"Buffalo Creek, CO","80426":"Burns, CO","80427":"Central City, CO","80428":"Clark, CO","80432":"Como, CO","80433":"Conifer, CO","80435":"Dillon, CO","80436":"Dumont, CO","80438":"Empire, CO","80439":"Evergreen, CO","80440":"Fairplay, CO","80442":"Fraser, CO","80443":"Frisco, CO","80444":"Georgetown, CO","80446":"Granby, CO","80447":"Grand Lake, CO","80448":"Grant, CO","80449":"Hartsel, CO","80451":"Hot Sulphur Springs, CO","80452":"Idaho Springs, CO","80453":"Idledale, CO","80454":"Indian Hills, CO","80455":"Jamestown, CO","80456":"Jefferson, CO","80457":"Kittredge, CO","80459":"Kremmling, CO","80461":"Leadville, CO","80463":"Mc Coy, CO","80465":"Morrison, CO","80466":"Nederland, CO","80467":"Oak Creek, CO","80468":"Parshall, CO","80469":"Phippsburg, CO","80470":"Pine, CO","80471":"Pinecliffe, CO","80473":"Rand, CO","80475":"Shawnee, CO","80476":"Silver Plume, CO","80477":"Steamboat Springs, CO","80478":"Tabernash, CO","80479":"Toponas, CO","80480":"Walden, CO","80481":"Ward, CO","80482":"Winter Park, CO","80483":"Yampa, CO","80487":"Steamboat Springs, CO","80488":"Steamboat Springs, CO","80497":"Silverthorne, CO","80498":"Silverthorne, CO","80501":"Longmont, CO","80503":"Longmont, CO","80504":"Longmont, CO","80510":"Allenspark, CO","80511":"Estes Park, CO","80512":"Bellvue, CO","80513":"Berthoud, CO","80514":"Dacono, CO","80515":"Drake, CO","80516":"Erie, CO","80517":"Estes Park, CO","80520":"Firestone, CO","80521":"Fort Collins, CO","80524":"Fort Collins, CO","80525":"Fort Collins, CO","80526":"Fort Collins, CO","80528":"Fort Collins, CO","80530":"Frederick, CO","80532":"Glen Haven, CO","80534":"Johnstown, CO","80535":"Laporte, CO","80536":"Livermore, CO","80537":"Loveland, CO","80538":"Loveland, CO","80540":"Lyons, CO","80542":"Mead, CO","80543":"Milliken, CO","80544":"Niwot, CO","80546":"Severance, CO","80547":"Timnath, CO","80549":"Wellington, CO","80550":"Windsor, CO","80601":"Brighton, CO","80602":"Brighton, CO","80603":"Brighton, CO","80610":"Ault, CO","80611":"Briggsdale, CO","80615":"Eaton, CO","80620":"Evans, CO","80621":"Fort Lupton, CO","80622":"Galeton, CO","80623":"Gilcrest, CO","80624":"Gill, CO","80631":"Greeley, CO","80634":"Greeley, CO","80640":"Henderson, CO","80642":"Hudson, CO","80643":"Keenesburg, CO","80644":"Kersey, CO","80645":"La Salle, CO","80648":"Nunn, CO","80649":"Orchard, CO","80650":"Pierce, CO","80651":"Platteville, CO","80652":"Roggen, CO","80729":"Grover, CO","80808":"Calhan, CO","80809":"Cascade, CO","80813":"Cripple Creek, CO","80814":"Divide, CO","80816":"Florissant, CO","80817":"Fountain, CO","80819":"Green Mountain Falls, CO","80820":"Guffey, CO","80827":"Lake George, CO","80829":"Manitou Springs, CO","80831":"Peyton, CO","80840":"U S A F Academy, CO","80860":"Victor, CO","80863":"Woodland Park, CO","80864":"Yoder, CO","80902":"Colorado Springs, CO","80903":"Colorado Springs, CO","80904":"Colorado Springs, CO","80905":"Colorado Springs, CO","80906":"Colorado Springs, CO","80907":"Colorado Springs, CO","80908":"Colorado Springs, CO","80909":"Colorado Springs, CO","80910":"Colorado Springs, CO","80911":"Colorado Springs, CO","80913":"Colorado Springs, CO","80914":"Colorado Springs, CO","80915":"Colorado Springs, CO","80916":"Colorado Springs, CO","80917":"Colorado Springs, CO","80918":"Colorado Springs, CO","80919":"Colorado Springs, CO","80920":"Colorado Springs, CO","80921":"Colorado Springs, CO","80922":"Colorado Springs, CO","80923":"Colorado Springs, CO","80924":"Colorado Springs, CO","80925":"Colorado Springs, CO","80926":"Colorado Springs, CO","80927":"Colorado Springs, CO","80928":"Colorado Springs, CO","80929":"Colorado Springs, CO","80930":"Colorado Springs, CO","80938":"Colorado Springs, CO","80939":"Colorado Springs, CO","80951":"Colorado Springs, CO","81008":"Pueblo, CO","81201":"Salida, CO","81210":"Almont, CO","81211":"Buena Vista, CO","81212":"Canon City, CO","81223":"Cotopaxi, CO","81224":"Crested Butte, CO","81225":"Crested Butte, CO","81230":"Gunnison, CO","81236":"Nathrop, CO","81237":"Ohio City, CO","81239":"Parlin, CO","81240":"Penrose, CO","81241":"Pitkin, CO","81248":"Sargents, CO","81251":"Twin Lakes, CO","81611":"Aspen, CO","81612":"Aspen, CO","81615":"Snowmass Village, CO","81620":"Avon, CO","81621":"Basalt, CO","81623":"Carbondale, CO","81631":"Eagle, CO","81632":"Edwards, CO","81637":"Gypsum, CO","81642":"Meredith, CO","81645":"Minturn, CO","81649":"Red Cliff, CO","81654":"Snowmass, CO","81655":"Wolcott, CO","81656":"Woody Creek, CO","81657":"Vail, CO","82063":"Jelm, WY"};
-
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function cityLabel(zip){
     var c = ZIP_CITY[zip];
     return c ? (zip + ", " + c) : zip;
   }
-
   var isMobile = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
   var map = L.map("map", { zoomControl:false, scrollWheelZoom:true, touchZoom:true, doubleClickZoom:true });
   L.control.zoom({ position: isMobile ? "topright" : "bottomright" }).addTo(map);
   if (isMobile && map.attributionControl) map.attributionControl.setPosition("topright");
-
   var METRO_BOX = { minLat: 39.35, maxLat: 40.30, minLng: -105.55, maxLng: -104.35 };
   var metroBounds = L.latLngBounds([[METRO_BOX.minLat, METRO_BOX.minLng],[METRO_BOX.maxLat, METRO_BOX.maxLng]]);
   var allBounds = L.latLngBounds([[38.55,-107.6],[40.95,-103.85]]);
@@ -282,31 +253,23 @@
     else { map.fitBounds(allBounds, { padding:[10,10] }); }
   }
   fitMetro();
-
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
   L.control.scale({ imperial:true, metric:true, position: isMobile ? "topright" : "bottomleft" }).addTo(map);
-
-  // ——— Default coverage is exactly the shipped 124-ZIP list above ———
-
-  // ——— Coverage state (session only — nothing is stored) ————————
-  var defaultCovered = {}; // zip -> true if green by default
-  var covered = {};        // zip -> true if currently green
-  var zipLayers = {};      // zip -> L.GeoJSON group
+  var defaultCovered = {};
+  var covered = {};
+  var zipLayers = {};
   var totalZips = 0;
-
   var STYLE_GREEN = { color:"#15803d", weight:1.4, fillColor:"#22c55e", fillOpacity:0.45 };
   var STYLE_WHITE = { color:"#6b7280", weight:1.1, fillColor:"#ffffff", fillOpacity:0.6 };
   function styleFor(zip){ return covered[zip] ? STYLE_GREEN : STYLE_WHITE; }
   function applyStyle(zip){ if (zipLayers[zip]) zipLayers[zip].setStyle(styleFor(zip)); }
-
   function sortedKeys(obj){ return Object.keys(obj).sort(); }
   function greenZips(){ return sortedKeys(covered).filter(function(z){ return covered[z]; }); }
   function removedZips(){ return sortedKeys(defaultCovered).filter(function(z){ return defaultCovered[z] && !covered[z]; }); }
   function addedZips(){ return sortedKeys(covered).filter(function(z){ return covered[z] && !defaultCovered[z]; }); }
-
   function renderChangeList(listEl, emptyEl, zips){
     if (zips.length){
       emptyEl.hidden = true; listEl.hidden = false;
@@ -323,7 +286,6 @@
     renderChangeList(document.getElementById("removedList"), document.getElementById("removedEmpty"), removedZips());
     renderChangeList(document.getElementById("addedList"), document.getElementById("addedEmpty"), addedZips());
   }
-
   function popupHtml(zip){
     var city = ZIP_CITY[zip];
     var isIn = !!covered[zip];
@@ -334,10 +296,8 @@
       + '<div class="pop-hint">' + (editMode ? (isIn ? 'Tap this ZIP again to remove it from coverage.' : 'Tap this ZIP again to add it back to coverage.') : 'View only. Tap Edit above to change coverage.') + '</div>'
       + '</div>';
   }
-
   var zipLayerGroup = L.layerGroup();
   var zipLabelGroup = L.layerGroup();
-
   if (typeof ZIP_DATA !== "undefined" && ZIP_DATA.features){
     ZIP_DATA.features.forEach(function(f){
       var zip = f.properties.z;
@@ -369,8 +329,6 @@
   }
   zipLayerGroup.addTo(map);
   var zipsVisible = true;
-
-  // ——— Venue stars — venues only, NOT mountain towns ————————————
   var VENUES = [
     { name: "Empower Field", lat: 39.743987, lng: -105.020102 },
     { name: "Ball Arena", lat: 39.74864, lng: -105.007786 },
@@ -403,8 +361,6 @@
   });
   venueLayerGroup.addTo(map);
   var venuesVisible = true;
-
-  // ——— Mountain towns — purple price tags + purple coverage circles ———
   var MOUNTAIN_TOWNS = [
     { name: "Aspen", lat: 39.1907, lng: -106.8192, priceLabel: "$1,200", circles: [[39.1907,-106.8192,2500],[39.1826,-106.8553,1000],[39.2053,-106.8608,1000],[39.2143,-106.9458,2000],[39.2232,-106.8688,1000]] },
     { name: "Glenwood Springs", lat: 39.5500, lng: -107.3248, priceLabel: "$950", circles: [[39.5500,-107.3248,2000]] },
@@ -434,7 +390,6 @@
       + '<div class="pop-mountain-rule">Flat both ways between this town and DIA or the covered area. Town to town: the higher flat wins.</div>'
       + '</div>';
   }
-  // ——— City flat-fare towns — SAME purple layer, tags, areas and toggle as mountain towns ———
   var CITY_TOWNS = [
     { name: "Colorado Springs", lat: 38.8339, lng: -104.8214, priceLabel: "$350", circles: [[38.8339,-104.8214,12000]] },
     { name: "Fort Collins", lat: 40.5853, lng: -105.0844, priceLabel: "$250", circles: [[40.5853,-105.0844,11000]] },
@@ -492,7 +447,6 @@
   });
   mountainLayerGroup.addTo(map);
   var mountainsVisible = true;
-
   function syncZipLabels(){
     var show = zipsVisible && map.getZoom() >= 10;
     if (show){ if (!map.hasLayer(zipLabelGroup)) zipLabelGroup.addTo(map); }
@@ -501,12 +455,6 @@
   map.on("zoomend", syncZipLabels);
   syncZipLabels();
   refreshPanel();
-
-  // ——— Edit-mode gate (owner, 2026-11-22): the page opens in VIEW
-  // mode — taps only open the ZIP popup and can never change
-  // coverage. Edit mode (the Edit button, which becomes Done) is
-  // the only state in which taps toggle ZIPs. Leaving edit mode
-  // keeps the change lists and the copy-out exactly as they are.
   var editMode = false;
   var editBtn = document.getElementById("editBtn");
   var modeNote = document.getElementById("modeNote");
@@ -518,19 +466,10 @@
   }
   editBtn.addEventListener("click", function(){ editMode = !editMode; map.closePopup(); syncMode(); });
   syncMode();
-  // Auto-lock on close (owner, 2026-11-22): edit mode is never
-  // stored anywhere — it lives only in this page's memory, so
-  // closing or leaving the page discards it and every fresh open
-  // starts locked in view mode, Done or no Done. If a browser
-  // restores the page from its back/forward cache (which can
-  // resurrect in-memory state), the lock snaps back on there too.
   window.addEventListener("pageshow", function(e){ if (e && e.persisted && editMode){ editMode = false; map.closePopup(); syncMode(); } });
   window.addEventListener("pagehide", function(){ if (editMode){ editMode = false; syncMode(); } });
-
-  // ——— Panel buttons ————————————————————————————————————————————
   document.getElementById("metroBtn").addEventListener("click", function(){ fitMetro(); });
   document.getElementById("allBtn").addEventListener("click", function(){ fitAll(); });
-
   document.getElementById("zipBtn").addEventListener("click", function(){
     zipsVisible = !zipsVisible;
     var btn = document.getElementById("zipBtn");
@@ -546,7 +485,6 @@
       map.closePopup();
     }
   });
-
   document.getElementById("venueBtn").addEventListener("click", function(){
     venuesVisible = !venuesVisible;
     var btn = document.getElementById("venueBtn");
@@ -555,7 +493,6 @@
     if (venuesVisible){ if (!map.hasLayer(venueLayerGroup)) venueLayerGroup.addTo(map); }
     else { if (map.hasLayer(venueLayerGroup)) map.removeLayer(venueLayerGroup); map.closePopup(); }
   });
-
   document.getElementById("mountainBtn").addEventListener("click", function(){
     mountainsVisible = !mountainsVisible;
     var btn = document.getElementById("mountainBtn");
@@ -564,7 +501,6 @@
     if (mountainsVisible){ if (!map.hasLayer(mountainLayerGroup)) mountainLayerGroup.addTo(map); }
     else { if (map.hasLayer(mountainLayerGroup)) map.removeLayer(mountainLayerGroup); map.closePopup(); }
   });
-
   document.getElementById("resetBtn").addEventListener("click", function(){
     if (!editMode){
       var rmsg = document.getElementById("copyMsg");
@@ -581,17 +517,16 @@
     msg.textContent = "Back to shipped coverage ✓";
     setTimeout(function(){ msg.textContent = ""; }, 3000);
   });
-
   document.getElementById("copyBtn").addEventListener("click", function(){
     var removed = removedZips();
     var added = addedZips();
-    var text = "RideWave coverage: my final ZIP list:\n"
+    var text = "Boulder Black Line coverage: final ZIP list:\n"
       + greenZips().join(", ") + "\n"
       + "Removed from shipped coverage: " + (removed.length ? removed.map(cityLabel).join(", ") : "none") + "\n"
       + "Added: " + (added.length ? added.map(cityLabel).join(", ") : "none");
     var msg = document.getElementById("copyMsg");
     function copied(){
-      msg.textContent = "Copied ✓. Paste it into your chat with Muse.";
+      msg.textContent = "Copied ✓.";
       setTimeout(function(){ msg.textContent = ""; }, 4000);
     }
     function fallback(){
@@ -609,8 +544,6 @@
       navigator.clipboard.writeText(text).then(copied, fallback);
     } else { fallback(); }
   });
-
-  // Collapse toggle (phones): hides the panel body, leaving the header bar of the bottom sheet
   var panel = document.getElementById("panel");
   var collapseBtn = document.getElementById("collapseBtn");
   collapseBtn.addEventListener("click", function(){
@@ -620,12 +553,6 @@
   };
 </script>
 <script>
-/* Sign-in gate (Build 20): this page sits behind the same dashboard
-   sign-in as the owner page. The stored access code (owner or
-   support — both roles may open it) is checked server-side through
-   bblCheckCode; only a passing check loads the map files and starts
-   the map. No code, or a code that does not check out, leaves the
-   locked card above and the map never initializes. */
 (function(){
   var locked = document.getElementById("covLocked"), msg = document.getElementById("covLockedMsg");
   function fail(t){ if (msg) msg.textContent = t; if (locked) locked.hidden = false; }

@@ -1,13 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<style>
-/* BBL preview: layout-neutral helper styles. Hides the static server
-   sample-text panel on the rider preview (the live script rewrites it
-   with the preview identity on load; hiding avoids a flash of the
-   server identity). */
-#welcomePanel .samplebox{display:none!important}
-</style>
+<style>#welcomePanel .samplebox{display:none!important}</style>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,22 +9,19 @@
 <meta name="description" content="Boulder's black car service for DIA airport rides and trips around the Denver metro. Flat fares and a local owner-driver. Call (720) 326-4652.">
 <link rel="canonical" href="https://boulderblack.com/">
 <meta name="theme-color" content="#17130E">
-<!-- Home Screen / tab icons (user, 2026-11-18): the approved Escalade-crest artwork, full-bleed black. Preview files are bbl-prefixed (the ridewave-web root names belong to RideWave itself); the domain variant renames them to the canonical root names. -->
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <meta name="apple-mobile-web-app-title" content="Boulder Black Line">
-<title>Boulder Black Car Service | DIA Airport & Private SUV Rides</title>
+<title>Boulder Black Line | Black Car Service & DIA Airport Rides</title>
 <link rel="stylesheet" href="bbl-fonts.css">
 <script>try{if(new URLSearchParams(location.search).get("look")==="app")document.documentElement.classList.add("look-app");}catch(e){}</script>
-<!-- Fresh load always starts at the top (user, 2026-11-17): iOS Safari restores the previous scroll position on reload, which landed the page mid-form (header cut, map cropped). No page code scrolls or focuses anything at load — audited 2026-11-17 — so the fix is to opt out of restoration and reset to 0. -->
 <script>try{if("scrollRestoration" in history)history.scrollRestoration="manual";window.scrollTo(0,0);document.addEventListener("DOMContentLoaded",function(){window.scrollTo(0,0);});window.addEventListener("pageshow",function(e){if(e&&e.persisted)window.scrollTo(0,0);});}catch(e){}</script>
 <script>try{var v=new URLSearchParams(location.search).get("veh");if(v&&/^[a-z0-9][a-z0-9-]{0,40}$/.test(v)&&v!=="black-suv"){document.documentElement.classList.add("veh-pending");document.addEventListener("DOMContentLoaded",function(){var ds=document.getElementById("qVehDesc"),nm=document.getElementById("qVehName");if(ds)ds.textContent="Loading vehicle photo.";if(nm)nm.textContent="";});}}catch(e){}</script>
-<style>
-:root{
+<style>:root{
   --bg:#FAF7F1; --surface:#FFFFFF; --surface2:#F3EEE4; --ink:#17130E; --ink2:#4A4236; --muted:#6E6353;
-  --line:#E4DCCB; --amber:#A8741A; --amber-strong:#8F5F0E; --amber-soft:#F7EAD0; --dark:#17130E; --dark2:#221C14;
+  --line:#E4DCCB; --amber:#8F5F0E; --amber-strong:#744B08; --amber-soft:#F7EAD0; --dark:#17130E; --dark2:#221C14;
   --red:#C0392B; --red-bg:#FDF0EE; --green:#1E7A3C; --green-bg:#EAF6EE;
   --radius:18px; --shadow:0 10px 30px rgba(23,19,14,.10);
 }
@@ -63,7 +54,6 @@ header.site .btn{white-space:nowrap}
 .call-short{display:none}
 @media(max-width:760px){.navlinks{display:none}.nav{gap:6px;flex-wrap:wrap}.brand{font-size:31px;flex:1 1 100%}.brand small{display:none}.auth-area{order:2}.callbtn{order:3;margin-left:0;padding:9px 7px;font-size:12px;min-height:42px}.call-full{display:none}.call-short{display:inline}header .btn-amber{order:4;padding:9px 7px;font-size:12px;min-height:42px;white-space:nowrap}header.site .wrap{padding-left:10px;padding-right:10px}}
 @media(max-width:359px){.brand{font-size:26px}}
-/* HERO */
 .hero{position:relative;color:#FFF8EA}
 .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,11,6,.58),rgba(15,11,6,.72) 60%,rgba(15,11,6,.88))}
@@ -79,7 +69,6 @@ header.site .btn{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
 .quick{background:var(--surface);color:var(--ink);border-radius:22px;padding:20px;box-shadow:var(--shadow);max-width:1020px}
 .quick h2{font-size:20px;margin-bottom:4px}.quick p{margin:0 0 14px;color:var(--muted);font-size:14px}
-/* app-style booking widget (reference app layout) */
 .appbook{padding:0;overflow:hidden;background:#14100B;border-radius:24px;color:#F5EFE3;max-width:1020px}
 .map-panel{position:relative;height:320px;overflow:hidden;background:#E7EDE3;scroll-margin-top:84px}
 .map-panel svg{width:100%;height:100%;display:block}
@@ -136,19 +125,6 @@ textarea{min-height:84px;resize:vertical}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .shake{animation:shake .32s ease}
 @media(prefers-reduced-motion:reduce){.shake{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
-/* Guided flow (owner's order, 2026-11-18; gf-next treatment
-   re-specified 2026-11-19): a finished field turns green; the
-   next REQUIRED field carries a thin (~2px) gold light that
-   travels around the box's own border line, one circuit in
-   2.8s. The ring is painted in the border area itself (a
-   conic-gradient border-box layer over the field's own
-   background), so nothing sits outside the box: no halo, no
-   double ring. Travel runs only when the browser can animate
-   the --gf-a custom property (the script registers it and adds
-   html.gf-travel); otherwise the ring is static. Optional
-   fields never carry it. The error flag always wins: these
-   rules apply only to fields that are not .invalid. Reduced
-   motion: a steady thin gold outline, no travel. */
 .field.gf-done:not(.invalid) input,.field.gf-done:not(.invalid) select,.field.gf-done:not(.invalid) textarea{border-color:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 22%,transparent)}
 .field.gf-next:not(.invalid) input,.field.gf-next:not(.invalid) select,.field.gf-next:not(.invalid) textarea{--gf-a:0deg;border:2px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(from var(--gf-a),rgba(224,168,62,.38) 0deg,rgba(224,168,62,.38) 205deg,rgba(224,168,62,.78) 295deg,#FFD98A 348deg,rgba(224,168,62,.38) 360deg) border-box}
 .app-panel .field.gf-next:not(.invalid) input,.app-panel .field.gf-next:not(.invalid) select{background:linear-gradient(#262019,#262019) padding-box,conic-gradient(from var(--gf-a),rgba(224,168,62,.38) 0deg,rgba(224,168,62,.38) 205deg,rgba(224,168,62,.78) 295deg,#FFD98A 348deg,rgba(224,168,62,.38) 360deg) border-box}
@@ -164,7 +140,6 @@ section{padding:64px 0} .alt{background:var(--surface2)}
 .kicker{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
 h2.sec{font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:10px}
 p.secsub{color:var(--ink2);max-width:680px;margin:0 0 30px}
-/* services */
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:960px){.svc-grid{grid-template-columns:repeat(2,1fr)}} @media(max-width:600px){.svc-grid{grid-template-columns:1fr}}
 .svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
@@ -189,7 +164,6 @@ p.secsub{color:var(--ink2);max-width:680px;margin:0 0 30px}
 .svc-meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .price{font-weight:800;font-family:Urbanist;font-size:18px}.price small{display:block;font-family:Inter;font-weight:600;font-size:11.5px;color:var(--muted)}
 .svc .btn{min-height:44px;padding:9px 16px;font-size:14px}
-/* suv */
 .suv-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
 @media(max-width:860px){.suv-grid{grid-template-columns:1fr}}
 .suv-grid img{border-radius:22px;height:100%;min-height:280px;object-fit:cover}
@@ -198,13 +172,11 @@ p.secsub{color:var(--ink2);max-width:680px;margin:0 0 30px}
 .spec b{display:block;font-family:Urbanist;font-size:19px}.spec span{font-size:13px;color:var(--muted);font-weight:600}
 .feat{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:9px}
 .feat li{color:var(--ink2)}
-/* rates */
 .rate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:960px){.rate-grid{grid-template-columns:repeat(2,1fr)}} @media(max-width:540px){.rate-grid{grid-template-columns:1fr}}
 .rate{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .rate h3{font-size:17px;margin-bottom:6px}.rate .amt{font-family:Urbanist;font-size:30px;font-weight:800}.rate p{color:var(--muted);font-size:13.5px;margin:6px 0 0}
 .note{background:var(--amber-soft);border-radius:14px;padding:16px 18px;margin-top:20px;color:var(--ink);font-size:14.5px}
-/* steps + notifications */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}} @media(max-width:540px){.steps{grid-template-columns:1fr}}
 .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
@@ -220,7 +192,6 @@ p.secsub{color:var(--ink2);max-width:680px;margin:0 0 30px}
 .tl b{display:block;font-size:14.5px}.tl span{font-size:13.5px;color:var(--muted)}
 .msg{background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:14px;color:var(--ink2)}
 .msg b{color:var(--ink)}
-/* booking */
 .book-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow)}
 .progress{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .progress span{flex:1;min-width:120px;text-align:center;padding:10px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);font-weight:700;font-size:13px}
@@ -269,8 +240,6 @@ footer h3{color:#FFF6E0;font-size:19px;margin-bottom:10px} footer a{color:#EFB95
 .f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}@media(max-width:760px){.f-grid{grid-template-columns:1fr}}
 .fine{border-top:1px solid #3A3226;margin-top:30px;padding-top:18px;font-size:13px;color:#9A8C6E;text-align:center}
 .ph{border-bottom:1px dashed #B98A1D}
-
-/* ---------- BBL quote page additions ---------- */
 .qwrap{max-width:760px}
 .qcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 16px 16px;box-shadow:var(--shadow)}
 .qcard .kicker{font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.25;margin-bottom:0}
@@ -329,29 +298,14 @@ html.look-app .qmap-note.qmap-failed{background:#161616}
 .qform input,.qform select{padding:10px 12px}
 .qform textarea{min-height:72px;padding:10px 12px}
 .qform .field .err{font-size:13px;margin-top:4px}
-.qform input[type="date"],.qform input[type="time"]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;max-width:100%;height:48px;padding-top:0;padding-bottom:0}
+.qform input[type="date"],.qform input[type="time"]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;max-width:100%;height:48px;padding-top:0;padding-bottom:0}</style>
+<style><style>
+#welcomePanel .samplebox{display:none!important}</style>
 </style>
-<style>
-<style>
-/* BBL preview: layout-neutral helper styles. Hides the static server
-   sample-text panel on the rider preview (the live script rewrites it
-   with the preview identity on load; hiding avoids a flash of the
-   server identity). */
-#welcomePanel .samplebox{display:none!important}
-</style>
-</style>
-<style>
-/* BBL preview logo tile: styled text only, never an image file. The
-   tiles are created by the identity runtime when the share link
-   carries logo=1. */
-.bbl-logo-tile{display:inline-flex;align-items:center;justify-content:center;background:#000;color:#fff;border:1px solid rgba(255,255,255,.35);font-family:Urbanist,Inter,sans-serif;font-weight:800;letter-spacing:.03em;flex:0 0 auto}
+<style>.bbl-logo-tile{display:inline-flex;align-items:center;justify-content:center;background:#000;color:#fff;border:1px solid rgba(255,255,255,.35);font-family:Urbanist,Inter,sans-serif;font-weight:800;letter-spacing:.03em;flex:0 0 auto}
 .bbl-logo-head{width:36px;height:36px;font-size:15px;border-radius:9px}
 .bbl-logo-foot{width:130px;height:130px;font-size:46px;border-radius:22px;margin:0 auto}
 @media (min-width:761px){.bbl-logo-foot{width:160px;height:160px;font-size:56px}}
-/* With a tile beside it, the wordmark may shrink and clip instead of
-   pushing the header actions off the row (the compact header pattern
-   the page already uses when space is tight). Only applies when a
-   tile is actually present, so logo-off pages are untouched. */
 .bbl-logo-head + .brand{min-width:0;overflow:hidden}
 body.qpage header.site{background:#17130E;border-bottom:1px solid #3A3226;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:env(safe-area-inset-top)}
 body.qpage .brand{background:transparent;box-shadow:none;color:#FFFFFF}
@@ -366,7 +320,6 @@ body.qpage header.site .btn-ghost:hover{background:rgba(255,255,255,.08)}
 body.qpage header.site :focus-visible{outline-color:#FFFFFF}
 body.qpage .call-plain{display:none}
 @media(max-width:760px){
-  /* Header breathing room restored on phones (user, 2026-11-17 23:32 MST, reversing the 23:21 tightening): the 12px above the nav returns so the first view breathes and Continue sits in the lower section. The notch safe area itself is kept. */
   body.qpage header.site{padding-top:calc(12px + env(safe-area-inset-top))}
   body.qpage header.site .nav{min-height:46px;flex-wrap:nowrap;gap:6px}
   body.qpage .brand{font-size:16px;flex:0 1 auto;min-width:0;padding:2px 6px;border-radius:8px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -380,18 +333,8 @@ body.qpage .call-plain{display:none}
 @media(max-width:374px){
   body.qpage header.site .call-full,body.qpage header.site .call-short{display:none}
   body.qpage header.site .call-plain{display:inline}
-}
-</style>
-<style>
-/* BBL page look option (Raju order Nov 6, 2026): with look=app in the
-   quote link, the whole quote page wears the reference rider app face:
-   black page, dark card surfaces, white text, fields on dark surfaces,
-   the send button a white pill with black text, and the confirmation
-   face dark to match. The header band was already black and stays. The
-   rider face is a dark face, so this look pins the page dark in both
-   system color schemes; with no look parameter nothing in this block
-   applies and the page renders exactly as before. */
-html.look-app{color-scheme:dark;
+}</style>
+<style>html.look-app{color-scheme:dark;
   --bg:#000000; --surface:#141414; --surface2:#1C1C1C; --ink:#FFFFFF; --ink2:#DADADA; --muted:#A3A3A3;
   --line:#333333; --amber:#FFFFFF; --amber-strong:#FFFFFF; --amber-soft:#1C1C1C; --dark:#000000; --dark2:#141414;
   --red:#FF8A7A; --red-bg:#3A1D18; --green:#7BD99A; --green-bg:#173324;
@@ -411,41 +354,18 @@ html.look-app footer{color:#DADADA}
 html.look-app footer h3{color:#FFFFFF}
 html.look-app footer a{color:#FFFFFF}
 html.look-app .fine{border-top-color:#333333;color:#A3A3A3}
-html.look-app .ph{border-bottom-color:#4D4D4D}
-</style><style>
-/* BBL Back to edit button (Raju order Nov 6, 2026): rendered only when the
-   page URL carries edit=1, which only the admin panel Open buttons add.
-   The share link a prospect receives never carries it, so the button never
-   renders for a prospect. Fixed below the sticky site header so it stays
-   visible without scrolling and clear of the header row and hero controls. */
-#xyzBackEdit{position:fixed;top:calc(env(safe-area-inset-top,0px) + 76px);right:max(12px,env(safe-area-inset-right,0px));z-index:80;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:#17130E;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.30);-webkit-tap-highlight-color:transparent}
+html.look-app .ph{border-bottom-color:#4D4D4D}</style><style>#xyzBackEdit{position:fixed;top:calc(env(safe-area-inset-top,0px) + 76px);right:max(12px,env(safe-area-inset-right,0px));z-index:80;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:#17130E;color:#FFFFFF;font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.30);-webkit-tap-highlight-color:transparent}
 #xyzBackEdit:active{transform:scale(.97)}
 #xyzBackEdit:focus-visible{outline:3px solid #FFFFFF;outline-offset:2px;box-shadow:0 0 0 5px rgba(0,0,0,.55)}
 @media (max-width:760px){
   #xyzBackEdit{top:calc(env(safe-area-inset-top,0px) + 60px)}
   body.qpage #xyzBackEdit{top:calc(env(safe-area-inset-top,0px) + 72px)}
 }
-/* Flagged mode only (the runtime adds .xyz-edit-on to the body, and only
-   when edit=1 is present): on the preview page the ticker and hero shift
-   down so the fixed button floats in the freed band over the page
-   background instead of covering the ticker text or the hero headline.
-   The unflagged page never gets the class, so it renders exactly as
-   before. The quote page has no ticker; its button already clears the
-   card heading and the form. */
 body.xyz-edit-on .ticker{margin-top:64px}
 @media (max-width:760px){
   body.xyz-edit-on .ticker{margin-top:64px}
-}
-</style>
-<style>
-/* ---------- BBL hero match (user order 2026-11-17): the quote page hero,
-   form and flow mirror the XYZ main page. Values are XYZ's own (extracted
-   from src-ref/xyz.html cascade + the user's screenshots): dark hero,
-   full-page width with no card outline, pill fields, 224px map panel,
-   compact one-line header. Page-specific overrides only; base styles
-   above stay untouched. ---------- */
-/* header: XYZ compact one-line bar */
-body.qpage header.site{background:#000;border-bottom:1px solid #2B2B2B}
+}</style>
+<style>body.qpage header.site{background:#000;border-bottom:1px solid #2B2B2B}
 body.qpage .brand{background:transparent;box-shadow:inset 0 0 0 1px #2B2B2B;color:#FFFFFF;border-radius:10px}
 body.qpage .brand span{color:#FFFFFF}
 @media(max-width:760px){
@@ -461,11 +381,9 @@ body.qpage .brand span{color:#FFFFFF}
   body.qpage .auth-area{display:flex;gap:8px;margin-left:auto;align-items:center}
   body.qpage .navlinks{display:none}
 }
-/* hero: black, full width, no card, no outline */
 .qhero{background:#000;color:#FFFFFF;padding:0 0 26px;position:relative}
 .qhero .wrap{max-width:1180px;margin:0 auto;padding:0 10px}
 @media(max-width:760px){.qhero .wrap{padding:0}}
-/* photo band: the Escalade slideshow, no text overlay */
 .qband{position:relative;height:212px;overflow:hidden;background:#000}
 .qband .qshow{position:absolute;inset:0;border-radius:0;background:#000}
 .qband .qshow-track img{width:100%;height:212px;aspect-ratio:auto;object-fit:cover}
@@ -473,14 +391,12 @@ body.qpage .brand span{color:#FFFFFF}
 .qband .qshow-dots{z-index:4;bottom:10px;justify-content:flex-end;padding-right:12px}
 .qband .qshow-dot{background:rgba(255,255,255,.45)}
 .qband .qshow-dot.is-on{background:#FFFFFF}
-/* booking widget on the hero (XYZ .appbook, dark hero values) */
 .qhero .appbook{background:#141414;color:#FFFFFF;border-radius:18px;box-shadow:none;max-width:none;margin:0;overflow:hidden;padding:0}
 .qmap{position:relative;height:224px;overflow:hidden;background:#111111;border-radius:0;margin-top:0;scroll-margin-top:53px}
 #qMap{position:absolute;inset:0;width:100%;height:100%;background:#111111}
 .qmap-note{position:absolute;inset:0;border-radius:18px 18px 0 0;display:grid;place-items:center;font-size:13px;font-weight:600;color:#B9B9B9;background:#161616;z-index:2}
 .qmap-note.qmap-failed{background:#161616}
 .map-credit{position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:600;color:#262626;background:rgba(255,255,255,.88);padding:2px 8px;border-radius:999px;z-index:3}
-/* Breathing room in the booking panel (user, 2026-11-17 23:32 MST): vertical padding 10 -> 14 and the gaps between sections 8 -> 10, so on a fresh load Continue sits in the lower section of the first view instead of hanging high. */
 .qhero .app-panel{padding:14px 14px;gap:10px}
 @media(min-width:561px){.qhero .app-panel{padding:14px 18px}}
 .qhero .mode-toggle{background:#1C1C1C;border-color:#333333;padding:2px}
@@ -511,13 +427,11 @@ body.qpage .brand span{color:#FFFFFF}
 .dia-side-row{display:flex;align-items:center;gap:10px}
 .dia-side-row .flabel{margin:0;white-space:nowrap}
 .dia-side-row select{flex:1;min-width:0;height:44px;min-height:44px}
-/* vehicle strip under the widget (slideshow name/desc + registry gallery) */
 .qveh-strip{padding:16px 14px 0}
 .qveh-strip .qveh-name{color:#FFFFFF;font-size:17px}
 .qveh-strip .qveh-desc{color:#DADADA}
 .qveh-strip .qgal-card{background:#141414;border-color:#333333}
 .qveh-strip .qgal-cap{color:#DADADA}
-/* booking sheet: hidden until Continue opens it (XYZ book-open pattern) */
 #book{display:none}
 body.book-open #book{display:block}
 .sum-card{background:var(--surface2);border-radius:16px;padding:11px 13px}
@@ -533,7 +447,6 @@ body.book-open #book{display:block}
 .cancel-line{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.4}
 .book-card .bstep .flabel{font-size:12.5px;margin-bottom:4px}
 .progress span{min-width:0}
-/* DIA airline picker (XYZ sheet, verbatim values) */
 .airline-overlay{position:fixed;inset:0;z-index:100200;background:rgba(20,16,11,.62);display:none;align-items:center;justify-content:center;padding:14px}
 .airline-overlay.open{display:flex}
 .airline-card{width:100%;max-width:440px;background:#FBF7EC;border:1px solid #453B2C;border-radius:18px;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;color:#14100B}
@@ -550,38 +463,16 @@ body.book-open #book{display:block}
 .airline-none{padding:24px 18px;color:#8A7B5C;font-size:15px}
 body.airline-open{overflow:hidden}
 .pac-container{z-index:100050 !important;font-family:inherit}
-/* ---------- First view = exactly one screen (user, 2026-11-17 23:38 MST):
-   the previous spacing job tuned the stack to a 696px "unobscured" model,
-   but Safari's floating bars overlay the page, so the panel ended early,
-   Continue read as high, and the slideshow showed underneath it. Structural
-   fix, no per-phone tuning: the booking form is a flex column with
-   min-height = viewport height minus the site header's own height (65px
-   desktop; 59px + the device-resolved safe-area inset at phone widths),
-   100vh fallback then 100svh (Safari's dynamic toolbar cannot resize it).
-   Header + form = exactly one screen, so the slideshow and everything
-   after the form start below the fold. Inside the form the map is the
-   absorber: flex-grow stretches it taller on tall screens, flex-shrink:0
-   keeps it at its 224px floor on short ones (the form then exceeds one
-   screen rather than crushing). The fields panel is flex:none. */
 body.qpage .qhero .appbook{display:flex;flex-direction:column;min-height:calc(100vh - 65px);min-height:calc(100svh - 65px)}
 @media(max-width:760px){body.qpage .qhero .appbook{min-height:calc(100vh - 59px - env(safe-area-inset-top,0px));min-height:calc(100svh - 59px - env(safe-area-inset-top,0px))}}
 body.qpage .qhero .qmap{flex:1 0 auto}
 body.qpage .qhero .app-panel{flex:none}
-/* Short phone screens (natural stack 687px > viewport): the breathing room
-   scales down one step and the form's header constant follows (59 -> 53),
-   so the first view still lands on exactly one screen, map at its floor. */
 @media(max-width:760px) and (max-height:800px){
   body.qpage header.site{padding-top:calc(6px + env(safe-area-inset-top))}
   body.qpage .qhero .appbook{min-height:calc(100vh - 53px - env(safe-area-inset-top,0px));min-height:calc(100svh - 53px - env(safe-area-inset-top,0px))}
   body.qpage .qhero .app-panel{padding:10px 14px;gap:8px}
   body.qpage .qhero .route-fields{gap:8px}
 }
-/* ---------- Booking sheet: one screen per view (user, 2026-11-17 23:57 MST):
-   step 1 and the confirmation view each fit one phone screen with no
-   scrolling. Compact, don't amputate — every element and all copy stays;
-   only the vertical budget shrinks. All selectors are #book-scoped, so the
-   quick form and the rest of the page keep their shipped geometry. Step 2
-   shares the card / progress / field / button tightening. */
 body.qpage.book-open #book{padding:10px 0 18px}
 body.qpage #book .book-card{padding:13px}
 body.qpage #book .progress{margin-bottom:10px}
@@ -611,9 +502,6 @@ body.qpage #book .tl b{font-size:13px;line-height:1.4}
 body.qpage #book .tl span{font-size:13px;line-height:1.42}
 body.qpage #book .msg{padding:8px 12px;font-size:13px;line-height:1.45}
 body.qpage #book #successBox>div:last-child{margin-top:8px !important}
-/* Short phone screens: one more compaction tier so step 1 still lands on
-   exactly one screen at 390x667 (the confirmation keeps every element and
-   reports its overflow in sheetfit_harness.js rather than crushing text). */
 @media(max-width:760px) and (max-height:800px){
   body.qpage.book-open #book{padding:8px 0 12px}
   body.qpage #book .book-card{padding:12px}
@@ -627,21 +515,6 @@ body.qpage #book #successBox>div:last-child{margin-top:8px !important}
   body.qpage #book .book-card .field textarea{min-height:58px}
   body.qpage #book .booknav{margin-top:10px}
 }
-/* ---------- Booking sheet: fill the screen, good spacing, real photo
-   (user, 2026-11-18 04:28 MST): the compaction sized every view to the
-   tallest variant and huddled it at the top — short variants ended at
-   ~71% of the screen over a void, and the banner was a 64px sliver.
-   Now the open sheet is a flex column with min-height = viewport minus
-   the fixed header's own height (65px desktop; 59px + the device safe
-   area at phone widths; 53px + safe area on short screens — the same
-   constants as the first view), the card and each visible view stretch
-   to fill it, and the slack distributes as even spacing
-   (justify-content:space-evenly). The Escalade banner is the primary
-   absorber on step 1 (150px base, grows to a 185px cap, 120px floor;
-   object-position 50% 54% centres the SUV body, which spans ~33-74%
-   of the source frame). min-height, never a fixed height: on short
-   screens the natural compacted height governs and nothing is forced
-   to grow or crushed. */
 body.qpage.book-open #book{display:flex;flex-direction:column;min-height:calc(100vh - 65px);min-height:calc(100svh - 65px)}
 @media(max-width:760px){body.qpage.book-open #book{min-height:calc(100vh - 59px - env(safe-area-inset-top,0px));min-height:calc(100svh - 59px - env(safe-area-inset-top,0px))}}
 body.qpage #book .wrap{flex:1;display:flex;flex-direction:column}
@@ -650,9 +523,6 @@ body.qpage #book #bookForm{flex:1;display:flex;flex-direction:column}
 body.qpage #book .bstep.on{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
 body.qpage #book .success.show{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
 body.qpage #book .suv-banner{flex:1 1 auto;height:150px;min-height:120px;max-height:185px;object-position:50% 54%}
-/* Headroom trims (all sheet sizes): every view's natural height must
-   fit the filled area on tall phones so the filled view never scrolls
-   there. Step 2 is the densest view and gets the extra trims. */
 body.qpage.book-open #book{padding:8px 0 14px}
 body.qpage #book .book-card{padding:12px}
 body.qpage #book .progress{margin-bottom:8px}
@@ -667,9 +537,6 @@ body.qpage #book .bstep[data-step="2"] .grid{gap:8px;margin-top:8px !important}
 body.qpage #book .consent-box{padding:11px}
 body.qpage #book .radio-card{padding:12px 16px}
 body.qpage #book .cancel-line{margin-top:6px}
-/* Short phone screens: one more squeeze so step 1 still fits 390x667
-   with the banner at its 110px floor (flex off, fixed height); the
-   distribution simply adds nothing at this size. */
 @media(max-width:760px) and (max-height:800px){
   body.qpage.book-open #book{padding:6px 0 10px;min-height:calc(100vh - 53px - env(safe-area-inset-top,0px));min-height:calc(100svh - 53px - env(safe-area-inset-top,0px))}
   body.qpage #book .book-card{padding:10px}
@@ -689,36 +556,8 @@ body.qpage #book .cancel-line{margin-top:6px}
   body.qpage.book-open #book{padding-bottom:8px}
   body.qpage #book .sum-route{font-size:14.5px}
   body.qpage #book .book-card .btn{padding:9px 20px}
-}
-</style>
-<style>
-/* ---------- Centred header, floating Call/Text bar, more air
-   (user, 2026-11-18 04:57 MST): the brand moves to the centre of the
-   header and grows a step (15px -> 20px in its dark pill, more pill
-   padding); the header's Call now / Book Now buttons are removed —
-   calling and texting move to a floating bar fixed to the bottom of
-   the screen, two thumb-sized halves (Call / Text). The bar is
-   z-index 30: above the page, below the booking sheet (40) and the
-   header (50), so the open sheet covers it and sheet buttons never
-   compete with it. The first view gains a little air (header top
-   padding 12 -> 14, panel padding 14 -> 16, stack gaps 10 -> 14)
-   and its budget now includes the bar: header + form + the bar
-   (56px + the bottom safe area) = exactly one screen, with a 10px
-   appbook bottom padding resting Continue just above the bar and
-   only panel background between Continue and the bar; the slideshow
-   starts exactly at the bar's top edge, hidden behind it. Header
-   heights: 69px phone (was 59), 61px short tier (was 53), 65px
-   desktop (unchanged); the booking sheet's min-height constants
-   follow the header. The short-screen step-down tier now reaches
-   max-height:800px (was 720px) so mid-height phones keep the
-   one-screen fit with the bar in the budget; at that tier the panel
-   trims a step and the map's flex floor steps down to a 176px
-   flex-basis instead of crushing the fields. Below the fold the
-   rhythm normalises (slideshow -> strip 24px, strip -> footer 48px
-   total, footer columns 20px apart, footer sides aligned to the
-   form's padding) and the footer gains clearance for the bar. */
-/* header: centred brand only */
-body.qpage header.site .nav{justify-content:center}
+}</style>
+<style>body.qpage header.site .nav{justify-content:center}
 body.qpage .brand{padding:6px 14px}
 @media(max-width:760px){
   body.qpage header.site{padding-top:calc(14px + env(safe-area-inset-top,0px))}
@@ -728,13 +567,11 @@ body.qpage .brand{padding:6px 14px}
 @media(max-width:760px) and (max-height:800px){
   body.qpage header.site{padding-top:calc(6px + env(safe-area-inset-top,0px))}
 }
-/* floating call / text bar */
 .bbl-callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#000;border-top:1px solid #2B2B2B;padding-bottom:env(safe-area-inset-bottom,0px)}
 .bbl-callbar a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:56px;font-size:16px;font-weight:700;color:#FFFFFF;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .bbl-callbar a + a{border-left:1px solid #2B2B2B}
 .bbl-callbar a:active{background:#1C1C1C}
 .bbl-callbar a:focus-visible{outline:3px solid #FFFFFF;outline-offset:-3px}
-/* first view: more air, and the bar is in the budget */
 body.qpage .qhero .app-panel{padding:16px 14px;gap:14px}
 @media(min-width:561px){body.qpage .qhero .app-panel{padding:16px 18px}}
 body.qpage .qhero .route-fields{gap:14px}
@@ -750,14 +587,11 @@ body.qpage .qhero .appbook{padding-bottom:10px;min-height:calc(100vh - 65px - 56
   body.qpage .qhero .app-panel .flabel{margin-bottom:2px}
   body.qpage .qhero .qmap{flex-basis:176px}
 }
-/* booking sheet: fill constants follow the taller header */
 body.qpage.book-open #book{min-height:calc(100vh - 65px);min-height:calc(100svh - 65px)}
 @media(max-width:760px){body.qpage.book-open #book{min-height:calc(100vh - 69px - env(safe-area-inset-top,0px));min-height:calc(100svh - 69px - env(safe-area-inset-top,0px))}}
 @media(max-width:760px) and (max-height:800px){body.qpage.book-open #book{min-height:calc(100vh - 61px - env(safe-area-inset-top,0px));min-height:calc(100svh - 61px - env(safe-area-inset-top,0px))}}
-/* anchor offsets follow the taller header */
 #quickForm{scroll-margin-top:124px}
 body.qpage .qhero .qmap{scroll-margin-top:80px}
-/* below the fold: one rhythm, full width, footer clears the bar */
 .qhero{padding-bottom:12px}
 .qveh-strip{padding:24px 14px 8px}
 body.qpage footer{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
@@ -766,25 +600,9 @@ body.qpage footer{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   body.qpage footer .wrap{padding-left:14px;padding-right:14px}
   body.qpage .f-grid{gap:20px}
 }
-@media(min-width:561px){body.qpage footer .wrap{padding-left:18px;padding-right:18px}}
-</style>
+@media(min-width:561px){body.qpage footer .wrap{padding-left:18px;padding-right:18px}}</style>
 
-<style>
-/* ---------- Hero headline + reference sections (user, 2026-11-18 05:06 MST):
-   a headline block joins the first view above the map (Boulder's own
-   line in the reference form), and below the hero the page grows the reference
-   sections in his order: Services (one card per service in the form's
-   select, each with a fresh photo of the same black Escalade ESV at a
-   different angle, a short description and a Book this button), Meet
-   your SUV, How booking works and What the rider gets (email-only
-   promises, matching the confirmation panel). The headline is a flex
-   child of the form, so the map stays the absorber and the first view
-   is still exactly one screen: the headline is funded by one step of
-   the panel's air at each tier (tall: padding 16 -> 10, gaps 14 -> 9,
-   inputs 46 -> 42, toggle 42 -> 40, Continue 50 -> 48; short tier one
-   step further, headline at 17px). Map floors unchanged (224 tall /
-   176 short tier); Continue still rests 10px above the floating bar. */
-.qheadline{font-family:Urbanist,Inter,sans-serif;font-weight:800;color:#FFFFFF;margin:0;padding:8px 14px 0;font-size:25px;line-height:1.08;letter-spacing:-.01em}
+<style>.qheadline{font-family:Urbanist,Inter,sans-serif;font-weight:800;color:#FFFFFF;margin:0;padding:8px 14px 0;font-size:25px;line-height:1.08;letter-spacing:-.01em}
 .qheadline span{display:block}
 @media(min-width:561px){.qheadline{padding-left:18px;padding-right:18px}}
 @media(min-width:761px){.qheadline{font-size:34px;line-height:1.1;padding-top:12px}.qheadline span{display:inline}}
@@ -802,26 +620,6 @@ body.qpage .qhero .continue-btn{height:48px;min-height:48px}
   body.qpage .qhero .mode-toggle button{height:38px;min-height:38px}
   body.qpage .qhero .continue-btn{height:44px;min-height:44px}
 }
-/* FIX-7 spacing (user, 2026-11-19 06:48 MST — supersedes the
-   FIX-6 tier: "still very tight. You did not [give more
-   breathing space]"): two things were wrong with the FIX-6
-   tier. (1) Its gate, min-height:900px, never matches on the
-   owner's phone in Safari — the layout viewport there is the
-   100svh height (~852px with the browser chrome), so his
-   phone silently kept the base 9px gaps. (2) The values were
-   too small. The roomy spacing now starts at min-height:810px
-   (tier A: panel/route gaps 20, panel padding 18/12, Continue
-   margin 18) and steps up at min-height:900px for full-height
-   viewports (tier B: gaps 22, padding 28/16, Continue margin
-   20). The money comes from the headline: it drops 40 -> 29px
-   and stops wrapping to a third line (see the headline rule),
-   freeing ~67px of first-view height, and the panel absorbs
-   it as air — the map does NOT grow (at 430x932 it holds its
-   current ~280px; the owner's words: "Do not make big map.
-   Make just regular map size."). First view still exactly one
-   screen, Continue still 10px above the Call/Text bar, the
-   booking view (bk-on) keeps its own compact tier (its rules
-   outrank these), shorter phones keep the short tier. */
 @media (min-height:810px){
   body.qpage .qhero .app-panel{padding:24px 14px 16px;gap:28px}
   body.qpage .qhero .route-fields{gap:28px}
@@ -840,44 +638,15 @@ body.qpage .qhero .continue-btn{height:48px;min-height:48px}
 @media (min-height:900px) and (min-width:561px){
   body.qpage .qhero .app-panel{padding:32px 18px 20px}
 }
-/* FIX-8: the Swap pill (24px) sits centred in the route gap at
-   every tier (top = input height + half the route gap, measured
-   from the route-fields top); in the booking view it follows the
-   compact tier's seam. Footer fine-print links get real spacing
-   now that their separator dots are gone (dash removal). */
 @media(max-width:760px) and (max-height:800px){.qhero .swap{top:47px}}
 @media(min-height:810px){.qhero .swap{top:56px}}
 @media(min-height:900px){.qhero .swap{top:58px}}
 body.qpage.bk-on .qhero .swap{top:42px}
-.fine a{margin:0 8px}
-</style>
+.fine a{margin:0 8px}</style>
 
 
-<style>
-/* No header; the headline leads the page (user, 2026-11-18 05:29
-   MST): the header bar is gone entirely and the h1 headline is the
-   top element of the page — centred, two stacked lines, about
-   twice the size it shipped with in the sections round (40px on
-   tall screens, 30px on the short tier). The hero takes the top
-   safe area itself and the first-view budget is recomputed with
-   no header: top air + headline + map (flex absorber) + form +
-   Continue, resting 10px above the floating Call/Text bar,
-   exactly one screen. The map's top corners are rounded again
-   (18px, the panel radius; the wrapper's overflow clips the
-   Google canvas) while its bottom corners stay square. The
-   booking sheet now fills from the screen top: its min-height
-   loses the header constant and keeps only the top safe area. */
-body.qpage .qhero{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+<style>body.qpage .qhero{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 body.qpage .qhero .appbook{min-height:calc(100vh - 12px - env(safe-area-inset-top,0px) - 56px - env(safe-area-inset-bottom,0px));min-height:calc(100svh - 12px - env(safe-area-inset-top,0px) - 56px - env(safe-area-inset-bottom,0px))}
-/* FIX-7 (user, 2026-11-19 06:48 MST): the headline is TWO lines
-   only — one line per span. At 40px span 1 ("Boulder's private
-   black SUV.") measures 514px in Urbanist 800 against 402px of
-   room at 430px wide, so it wrapped and the headline took three
-   lines. At 29px span 1 measures 373px (the heaviest loaded
-   fallback, Inter 700, measures ~403px, and the spans are
-   nowrap so it can never wrap) — the biggest size that fits
-   one line. The ~67px the third line cost now funds the FIX-7
-   spacing tiers above; the map keeps its regular size. */
 .qheadline{font-size:29px;line-height:1.08;padding:10px 14px 0;text-align:center}
 .qheadline span{display:block;white-space:nowrap}
 .qmap{border-top-left-radius:18px;border-top-right-radius:18px}
@@ -886,28 +655,8 @@ body.qpage.book-open #book{min-height:calc(100vh - 0px - env(safe-area-inset-top
   body.qpage .qhero{padding-top:calc(8px + env(safe-area-inset-top,0px))}
   body.qpage .qhero .appbook{min-height:calc(100vh - 8px - env(safe-area-inset-top,0px) - 56px - env(safe-area-inset-bottom,0px));min-height:calc(100svh - 8px - env(safe-area-inset-top,0px) - 56px - env(safe-area-inset-bottom,0px))}
   .qheadline{font-size:25px;line-height:1.04;padding:2px 14px 0}
-}
-</style>
-<style>
-/* Screenshot fixes (user, 2026-11-18 05:53 MST; fix 4 corrected
-   05:54): (1) the Service select's text clipped at the bottom —
-   the base rule's 12px vertical padding left a ~15px content box
-   inside the 42px field, shorter than the line box; selects in
-   the quick form now carry an explicit 22px line-height and no
-   vertical padding, so the text renders fully at every tier and
-   the field's outer height is unchanged. (2) The Add stop pill
-   crossed the Where-to field's bottom border — it was centred on
-   top:23px from the 46px-field era; it is now 34px tall and
-   centred on the field's true centre (21px; 19.5px on the short
-   tier), fully inside, and the route inputs' right padding grows
-   to 126px so text never runs under the Remove stop pill.
-   (3) More air above Continue: +8px margin (the map absorber
-   funds it; Continue still rests 10px above the floating bar).
-   (4) The slideshow band is 15% shorter (212 -> 180px) and its
-   AI photos were regenerated pulled-back and cinematic — the SUV
-   smaller in a wider scene (slide 5 is the real Wikimedia photo,
-   already at its full original frame, kept as-is). */
-#quickForm select{line-height:22px;padding-top:0;padding-bottom:0}
+}</style>
+<style>#quickForm select{line-height:22px;padding-top:0;padding-bottom:0}
 body.qpage .qhero .add-stop{top:21px;height:34px}
 .qhero .route-field input{padding-right:126px}
 body.qpage .qhero .continue-btn{margin-top:8px}
@@ -915,41 +664,16 @@ body.qpage .qhero .continue-btn{margin-top:8px}
 .qband .qshow-track img{height:180px}
 @media(max-width:760px) and (max-height:800px){
   body.qpage .qhero .add-stop{top:19.5px}
-}
-</style>
-<style>
-/* More air at the top of the first view (user, 2026-11-18 06:08
-   MST): the hero's top padding — the space above the headline —
-   grows 12 -> 20px (8 -> 14px on the short tier), and the
-   headline gains a gap above the map (padding-bottom 0 -> 8px;
-   6px on the short tier). The first-view budget subtracts the
-   new top air (20 + 56 bar = 76; 14 + 56 = 70 on the short
-   tier); the map flex absorber funds the difference, so the
-   first view still totals exactly one screen and Continue still
-   rests 10px above the floating Call/Text bar. */
-body.qpage .qhero{padding-top:calc(20px + env(safe-area-inset-top,0px))}
+}</style>
+<style>body.qpage .qhero{padding-top:calc(20px + env(safe-area-inset-top,0px))}
 body.qpage .qhero .appbook{min-height:calc(100vh - 20px - env(safe-area-inset-top,0px) - 56px - env(safe-area-inset-bottom,0px));min-height:calc(100svh - 20px - env(safe-area-inset-top,0px) - 56px - env(safe-area-inset-bottom,0px))}
 .qheadline{padding-bottom:12px}
 @media(max-width:760px) and (max-height:800px){
   body.qpage .qhero{padding-top:calc(14px + env(safe-area-inset-top,0px))}
   body.qpage .qhero .appbook{min-height:calc(100vh - 14px - env(safe-area-inset-top,0px) - 56px - env(safe-area-inset-bottom,0px));min-height:calc(100svh - 14px - env(safe-area-inset-top,0px) - 56px - env(safe-area-inset-bottom,0px))}
   .qheadline{padding-bottom:6px}
-}
-</style>
-<style>
-/* Load & scroll motion (user, 2026-11-18 06:12 MST), mirroring
-   the reference page's v3.10.1708 mechanisms: the page fades in on open; a
-   skeleton of the hero (headline lines, map block, form panel)
-   covers the first view from first paint and fades out when the
-   page is ready (DOM + map idle), with a hard timeout so it can
-   never stick; below-fold sections carry the reversible .rv
-   scroll fade. The skeleton is absolutely positioned inside the
-   hero — it changes no layout geometry (first view still exactly
-   one screen; the sheet math is untouched). Its column reuses
-   the appbook's own min-height budget (20px top air + 56px bar;
-   14px on the short tier) so the blocks line up with the real
-   headline, map and form they stand in for. */
-main{animation:bblPagein .35s ease-out}
+}</style>
+<style>main{animation:bblPagein .35s ease-out}
 @keyframes bblPagein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .bb-sk{position:relative;overflow:hidden;background:rgba(255,255,255,.13);border-radius:8px;flex:none}
 #bblSkel{position:absolute;inset:0;z-index:6;background:var(--bg);transition:opacity .25s ease;overflow:hidden;pointer-events:none}
@@ -974,30 +698,6 @@ main{animation:bblPagein .35s ease-out}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){main{animation:none}#bblSkel{transition:none}.rv{opacity:1;transform:none;transition:none}}
 <style>
-/* ---------- Suggestions + booking view (user, 2026-11-18
-   11:00-11:04 MST, phone screenshots + voice call) ----------
-   FIX 1: the Google Places suggestion list gets a solid,
-   readable card — opaque white ground, full-size dark rows —
-   and the watcher in the maps script pins it inside the
-   visible area while typing, so no row is dimmed, covered or
-   cut off by the keyboard. (Its z-index and font still come
-   from the standing .pac-container rule above.)
-   FIX 2: the booking view (body.bk-on, switched by the fare
-   line — see the fare script). While a fare is on screen the
-   rider is booking, not browsing: the headline steps aside,
-   the hero's top air tightens (20 -> 6px; the first-view
-   budget follows, 76 -> 62), and the form takes a compact
-   tier — the same step the short screens already use — so
-   headline -> map -> form -> Continue again totals exactly
-   one screen with Continue resting 10px above the floating
-   Call/Text bar, the vehicle slideshow fully below the fold,
-   and the map (still the flex absorber) taking the freed
-   space: at 430x932 it grows from its 224px floor to ~282px
-   with the whole route line framed inside it. Every field,
-   label and line of copy is unchanged; fresh load is
-   untouched (bk-on is absent until a fare shows). The
-   booking sheet is not affected (its selectors are #book-
-   scoped and none of these rules reach it). */
 .pac-container{background:#FFFFFF !important;border:1px solid #D8C9A3;border-radius:14px;box-shadow:0 16px 38px rgba(0,0,0,.5);padding:4px 0;overflow-y:auto}
 .pac-item{font-size:15px;line-height:1.4;padding:10px 14px;color:#14100B;border-top:1px solid #EFE7D0;background:#FFFFFF;cursor:pointer}
 .pac-item:first-child{border-top:0}
@@ -1014,10 +714,9 @@ body.qpage.bk-on .qhero .mode-toggle button{height:38px;min-height:38px}
 body.qpage.bk-on .qhero .app-panel .flabel{margin-bottom:2px}
 body.qpage.bk-on .guide-note.slim{margin-top:4px;padding:1px 10px}
 body.qpage.bk-on .qhero .q-fare .q-amt{font-size:27px}
-body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
-</style>
+body.qpage.bk-on .qhero .continue-btn{margin-top:4px}</style>
 <style>.skip-link{position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 10px 0;font-weight:700}.skip-link:focus{left:0}</style>
-<meta property="og:type" content="website"><meta property="og:site_name" content="Boulder Black Line"><meta property="og:title" content="Boulder Black Car Service | DIA Airport & Private SUV Rides"><meta property="og:description" content="Boulder's black car service for DIA airport rides and trips around the Denver metro. Flat fares and a local owner-driver. Call (720) 326-4652."><meta property="og:url" content="https://boulderblack.com/"><meta property="og:image" content="https://boulderblack.com/icon-512.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Boulder Black Car Service | DIA Airport & Private SUV Rides"><meta name="twitter:description" content="Boulder's black car service for DIA airport rides and trips around the Denver metro. Flat fares and a local owner-driver. Call (720) 326-4652."><meta name="twitter:image" content="https://boulderblack.com/icon-512.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Boulder Black Line"><meta property="og:title" content="Boulder Black Line | Black Car Service & DIA Airport Rides"><meta property="og:description" content="Boulder's black car service for DIA airport rides and trips around the Denver metro. Flat fares and a local owner-driver. Call (720) 326-4652."><meta property="og:url" content="https://boulderblack.com/"><meta property="og:image" content="https://boulderblack.com/bbl-suv-1.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="800"><meta property="og:image:alt" content="Black Cadillac Escalade at a Colorado mountain overlook"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Boulder Black Line | Black Car Service & DIA Airport Rides"><meta name="twitter:description" content="Boulder's black car service for DIA airport rides and trips around the Denver metro. Flat fares and a local owner-driver. Call (720) 326-4652."><meta name="twitter:image" content="https://boulderblack.com/bbl-suv-1.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1040,15 +739,67 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
   "serviceType": "Black car service"
 }
 </script>
+<style>
+/* Build 27 design pass */
+.bbl-dhead{display:none}
+.qhero .swap::before{content:"";position:absolute;left:-6px;right:-6px;top:-8px;bottom:-8px}
+.qband .qshow-dots{gap:0;bottom:0;padding-right:4px}
+.qband .qshow-dot{width:28px;height:40px;background:transparent!important;position:relative;border-radius:0}
+.qband .qshow-dot::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:rgba(255,255,255,.45)}
+.qband .qshow-dot.is-on::after{background:#FFFFFF}
+.qshow-btn{width:40px;height:40px}
+footer .fine a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
+body.qpage .qhero .app-panel .continue-btn{margin-top:2px}
+.notif{grid-template-columns:1fr}
+.notif .panel{max-width:none}
+@media(max-width:600px){
+  .svc-split,.svc-split-r{flex-direction:column}
+  .svc-split img{width:100%;aspect-ratio:16/10}
+}
+@media(max-width:760px){
+  .spec-grid{margin-bottom:0}
+  #suv{padding-bottom:40px}
+  #how{padding-top:40px}
+}
+@media(min-width:961px){
+  body.qpage header.site.bbl-dhead{display:block;position:sticky;top:0;z-index:50;background:#000;border-bottom:1px solid #2B2B2B;padding:0}
+  body.qpage header.site.bbl-dhead .nav{justify-content:space-between;min-height:68px;padding:0 20px}
+  body.qpage header.site.bbl-dhead .brand{color:#FFFFFF;font-size:22px;line-height:1.15;text-align:left;background:transparent;box-shadow:none;border:0;padding:0;border-radius:0}
+  .bbl-dhead .brand span{color:#E0A83E}
+  .bbl-dhead .brand small{display:block;color:#A3A3A3}
+  .dh-actions{display:flex;gap:10px}
+  .dh-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.45);color:#FFFFFF;font-weight:700;font-size:15px;text-decoration:none}
+  .dh-btn:hover{background:rgba(255,255,255,.08)}
+  .dh-call{background:#FFFFFF;color:#000000;border-color:#FFFFFF}
+  .dh-call:hover{background:#E8E8E8}
+  .bbl-callbar{display:none}
+  body.qpage .qhero{padding:24px 20px 0}
+  body.qpage .qhero .appbook,body.qpage .qband,body.qpage .qveh-strip{max-width:1140px;margin-left:auto;margin-right:auto}
+  body.qpage .qhero .appbook{min-height:0;border-radius:18px}
+  body.qpage .qhero .app-panel .continue-btn{margin-top:0}
+  .qband{height:420px;border-radius:18px;margin-top:20px}
+  .qband .qshow{border-radius:18px}
+  .qband .qshow-track img{height:420px;object-position:50% 62%}
+  .qveh-strip{padding:20px 4px 8px}
+  .svc-grid{grid-template-columns:repeat(3,1fr)}
+  .svc img,.svc-feature img,.svc-pano img{aspect-ratio:auto;height:240px}
+  .svc-k-mountain{grid-column:span 2;align-self:stretch}
+  .svc-split img{width:50%;height:auto;min-height:280px;aspect-ratio:auto}
+  .svc-split .svc-body{padding:28px}
+}
+</style>
 </head>
 <body class="qpage">
 <a class="skip-link" href="#top">Skip to content</a>
+<header class="site bbl-dhead">
+  <div class="wrap nav">
+    <a class="brand" href="/">Boulder <span>Black Line</span><small>Private SUV Service · Denver Metro, CO</small></a>
+    <div class="dh-actions"><a class="dh-btn dh-call" href="tel:+17203264652">Call (720) 326-4652</a><a class="dh-btn" href="sms:+17203264652">Text</a></div>
+  </div>
+</header>
 
 
 <main id="top">
-<!-- HERO (XYZ layout): the booking widget first (map panel, mode toggle,
-     service, route fields, fare, Continue), then the photo band below it
-     (user order 2026-11-17 22:45: slideshow under the Continue button). -->
 <section class="qhero">
 <div id="bblSkel" aria-hidden="true"><div class="bb-in">
 <div class="bb-sk bb-t1"></div>
@@ -1125,7 +876,6 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
   </div>
 </section>
 
-<!-- SERVICES (reference pattern, BBL copy + BBL photos) -->
 <section id="services" style="padding-top:28px">
   <div class="wrap">
     <div class="kicker">Services</div>
@@ -1142,7 +892,6 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
   </div>
 </section>
 
-<!-- SUV (reference pattern, BBL copy) -->
 <section id="suv" class="alt">
   <div class="wrap">
     <div class="kicker">The vehicle</div>
@@ -1164,7 +913,6 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
   </div>
 </section>
 
-<!-- HOW + WHAT THE RIDER GETS (reference pattern, BBL copy, email only) -->
 <section id="how" class="alt">
   <div class="wrap">
     <div class="kicker">How booking works</div>
@@ -1177,7 +925,8 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
       <div class="step"><div class="n">4</div><h3>Review &amp; pay</h3><p>Check it over and confirm. You pay your driver at the ride, and your confirmation email lands right away.</p></div>
     </div>
 
-    <h2 class="sec" style="margin-top:56px">You're never left wondering</h2>
+    <div class="kicker" style="margin-top:56px">Updates</div>
+    <h2 class="sec">You're never left wondering</h2>
     <p class="secsub">Every booking brings an email at each moment that matters, when you book, when your driver is set, and before your ride.</p>
     <div class="notif">
       <div class="panel"><h3>What the rider gets</h3>
@@ -1192,7 +941,6 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
   </div>
 </section>
 
-<!-- BOOKING (XYZ steps, opened by Continue as a sheet) -->
 <section id="book">
   <div class="wrap">
     <div class="kicker">Reserve</div>
@@ -1205,8 +953,7 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
       </div>
 
       <form id="bookForm" novalidate>
-      <!-- STEP 1: PRICE, SUV AND RIDE DETAILS (ride facts come from the widget) -->
-      <div class="bstep on" data-step="1">
+            <div class="bstep on" data-step="1">
         <div class="sum-card" id="priceSummary"></div>
         <img class="suv-banner" src="bbl-suv-2.jpg" alt="2026 Cadillac Escalade ESV, rear three quarter view, the SUV that will pick you up">
         <div class="grid g2" style="margin-top:12px">
@@ -1230,8 +977,7 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
         <div class="booknav"><button type="button" class="btn btn-ghost" id="bookExit">Back</button><button type="button" class="btn btn-amber" id="toStep3">Continue</button></div>
       </div>
 
-      <!-- STEP 2: YOUR DETAILS AND REVIEW -->
-      <div class="bstep" data-step="2">
+            <div class="bstep" data-step="2">
         <div class="recap" id="reviewSummary"></div>
         <div class="grid g2" style="margin-top:10px">
           <div class="field"><label class="flabel" for="bName">Full name *</label><input id="bName" type="text" autocomplete="name" placeholder="e.g. Alex Morgan"><div class="err">Please enter your full name.</div></div>
@@ -1255,8 +1001,7 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
       </div>
       </form>
 
-      <!-- SUCCESS -->
-      <div class="success" id="successBox" aria-live="polite">
+            <div class="success" id="successBox" aria-live="polite">
         <div class="big" aria-hidden="true">✓</div>
         <h3 style="font-size:24px;font-weight:700;margin:0 0 8px">You are booked</h3>
         <p class="sc-code">Confirmation code <code id="confCode">BK-0000</code></p>
@@ -1268,16 +1013,12 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
         </div>
         <div style="margin-top:16px"><button class="btn btn-amber" id="bookAnother" type="button">Book another ride</button></div>
         <p style="margin-top:12px"><a class="btn" id="textRequestBtn" href="#" hidden>Also text your request to Boulder Black Line now</a></p>
-        <!-- Spam-folder note (owner, 2026-11-19): the Jotform confirmation email can land
-             in the rider's junk folder (live test BK-7630, Hotmail) — tell the customer
-             on the confirmation screen itself to check email / spam. -->
-        <p class="msg" style="margin-top:14px;text-align:left">Please check your email for your confirmation. If you don't see it in your inbox, please check your spam or junk folder.</p>
+                <p class="msg" style="margin-top:14px;text-align:left">Please check your email for your confirmation. If you don't see it in your inbox, please check your spam or junk folder.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- DIA AIRLINE PICKER (XYZ sheet) -->
 <div class="airline-overlay" id="airlinePicker" role="dialog" aria-modal="true" aria-label="Choose your airline">
   <div class="airline-card">
     <div class="airline-head">
@@ -1299,8 +1040,8 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
       <div><h3>Contact</h3><p>Call / text: <a href="tel:+17203264652">(720) 326-4652</a><br>Email: <a href="mailto:boulderblack1@gmail.com">boulderblack1@gmail.com</a></p></div>
       <div><h3>Good to know</h3><p>Licensed &amp; insured, LLC #LL04950<br>A locally owned Boulder business. Rides are first booked, first served.<br>Airport pickups include flight tracking.</p></div>
     </div>
-    <div class="fine">© 2026 Boulder Black Line <a href="/index.html">Home</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a><a href="/owner.html">Admin</a></div>
-    <div class="fine build-line">Build 26 · v2026.11.27-build26 · 2026-11-27</div>
+    <div class="fine">© 2026 Boulder Black Line <a href="/index.html">Home</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms of Service</a></div>
+    <div class="fine build-line" hidden>Build 27 · v2026.12.13-build27 · 2026-12-13</div>
   </div>
 </footer>
 
@@ -1313,21 +1054,10 @@ body.qpage.bk-on .qhero .continue-btn{margin-top:4px}
 <script src="bbl-backend.js"></script>
 <script>
 "use strict";
-/* Boulder Black Line quote + booking flow. Layout, flow and behavior
-   mirror the XYZ main page widget and booking steps (user order
-   2026-11-17: identical to XYZ except names, contacts, backend).
-   Pricing comes ONLY from bbl-pricing.js (this site's snapshot);
-   records save ONLY to this site's demo backend (bbl-backend.js)
-   and this page's own local lists. Nothing leaves the device. */
 try{if(window.CSS&&CSS.registerProperty){CSS.registerProperty({name:"--gf-a",syntax:"<angle>",inherits:false,initialValue:"0deg"});document.documentElement.classList.add("gf-travel");}}catch(e){}
 var $=function(id){return document.getElementById(id)};
 function fmtMoney(n){return n%1?((+n).toFixed(2)):(""+n)}
-/* Bags cap (owner, 2026-11-19): the sheet offers 0 to 5 bags;
-   a value that arrives above the cap (a stored or restored
-   selection from before the cap existed) clamps to 5 wherever
-   the booking record reads it. */
 function bagsVal(){var n=parseInt($("bBags").value,10);if(isNaN(n)||n<0)n=0;if(n>5)n=5;return String(n)}
-/* field-error helper (standing pattern) */
 function flagField(el,focusIt){var f=el.closest(".field");if(!f)return;f.classList.add("invalid");var box=f.querySelector("input,select,textarea,.consent-box,.radio-row");if(box){box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake")}if(focusIt){f.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){el.focus({preventScroll:true})},250)}}
 function clearField(el){var f=el&&el.closest?el.closest(".field"):null;if(f)f.classList.remove("invalid")}
 document.addEventListener("input",function(e){clearField(e.target)});document.addEventListener("change",function(e){clearField(e.target)});
@@ -1335,33 +1065,17 @@ function fmtTime(t){if(!t)return"";var p=t.split(":"),h=+p[0],m=p[1],ap=h>=12?"P
 function fmtDate(d){if(!d)return"";var dt=new Date(d+"T12:00:00");return dt.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}
 function escHtml(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function flagMsg(el,msg,focusIt){var f=el.closest(".field");if(f){var e=f.querySelector(".err");if(e&&msg)e.textContent=msg}flagField(el,!!focusIt)}
-var FARE_CONFIG = window.BBL_PRICING || {}; /* Boulder Black Line pricing snapshot — this site's only pricing source. The || {} keeps a missing snapshot from killing the whole script at this line; the integrity check at the foot of this script heals or reports it. */
-/* Default map view: Denver downtown and the metro area, wide
-   framing, no pin. Route framing takes over once both addresses
-   are picked. */
-var BBL_DEFAULT_CENTER = FARE_CONFIG.denverCenter || { lat: 39.7392, lng: -104.9903 }; /* 39.7392, -104.9903 */
+var FARE_CONFIG = window.BBL_PRICING || {};
+var BBL_DEFAULT_CENTER = FARE_CONFIG.denverCenter || { lat: 39.7392, lng: -104.9903 };
 var BBL_DEFAULT_ZOOM = 10;
 var DIA_CANON_ADDR = "Denver International Airport, 8500 Peña Blvd, Denver, CO 80249, USA";
-/* Airline code to DIA terminal side (same table the reference pages ship). */
 var DIA_AIRLINE_SIDE = {
   UA: "west", DL: "west", NK: "west", AM: "west", AF: "west", BA: "west", LH: "west", WK: "west",
   WN: "east", F9: "east", AA: "east", AS: "east", B6: "east", AC: "east", EI: "east", DE: "east",
   IB: "east", JL: "east", KL: "east", N0: "east", SY: "east", Y4: "east", WS: "east"
 };
-/* Every point-to-point service is priced by the route, at the same
-   rates as RideWave (owner, 2026-11-18): the meter fare, the stadium
-   / venue rule and the mountain flat fares all live in the pricing
-   snapshot (bbl-pricing.js). Hourly is priced per hour from the same
-   snapshot. No service carries its own package price anymore — the
-   XYZ-era wedding / concert / mountain flats were not RideWave
-   rates and are gone. */
 var ROUTE_SERVICES = { standard: 1, airport: 1, business: 1, special: 1, wedding: 1, concert: 1, mountain: 1 };
 var SERVICES = {
-  /* "standard" is the ride when no service card was tapped: the
-     form has no Service select anymore (owner, 2026-11-19 — "no
-     need to have Service choose option"), so the service lives
-     in state only and defaults to this generic ride. A card's
-     Book this (or the Hourly toggle) still sets a named one. */
   standard: { name: "Private SUV Ride" },
   airport: { name: "Airport Pickup / Drop Off" },
   business: { name: "Business Pickup" },
@@ -1372,43 +1086,30 @@ var SERVICES = {
   hourly: { name: "Hourly Reservation" }
 };
 var state = { service: "standard", price: 0 };
-/* The booking ride facts, copied from the widget on Continue. The
-   booking screens never re-ask them. diaManual is the rider's DIA
-   terminal pick. */
 var bk = { pickup: "", dropoff: "", date: "", time: "" };
 var diaManual = null;
-
 function computedFare(miles, hasAirport) { return FARE_CONFIG.computeFare(miles, hasAirport); }
-/* The full RideWave rate stack for one routed ride: meter fare, then
-   the mountain flat fares, then the stadium / venue rule, with the
-   admin-request gate for places outside the covered area. Endpoints
-   are the picked places (coordinates + address), never raw text. */
 function priceRoute(miles, p, d) {
   return FARE_CONFIG.priceRide(miles, {
     pickup: p.address || "", dropoff: d.address || "",
     pickupLat: p.lat, pickupLng: p.lng, dropoffLat: d.lat, dropoffLng: d.lng
   });
 }
-
-/* ---------- map and route state ---------- */
 var mapsReady = false;
+var mapsDown = false;
+var QZ_ADDR_PH = { qPickup: "Pickup location", qDropoff: "Where to?", qStop: "Add a stop" };
+function fareTbc() { return mapsDown && !!ROUTE_SERVICES[state.service]; }
 var gMap = null, qzMap = null, dirRenderer = null, mkA = null, mkB = null;
 var placeById = { qPickup: null, qDropoff: null, qStop: null };
-var routeQuote = null; /* {fromText, toText, stopText, miles, mins, fare, hasAirport} */
-var geoQuote = null; /* {fromText, toText, fare, stadium, mountain, openCountry} — geometry-only pricing, resolved the moment both places are picked; fare is null while the meter governs */
+var routeQuote = null;
+var geoQuote = null;
 var routeSeq = 0, routeFailed = false;
-var ROUTE_WATCHDOG_MS = 12000; /* bounded wait for a Directions answer: past this, a still-pending ride lands in the route-failure state instead of sitting on "Pricing..." forever */
-
-/* The one place genuine LatLng objects are made. Markers, bounds,
-   route endpoints and waypoints all go through here, so no Google
-   service ever receives a homemade coordinate object. */
+var ROUTE_WATCHDOG_MS = 12000;
 function mkLatLng(lat, lng) { return new google.maps.LatLng(lat, lng); }
-
 function normText(v) { return (v || "").trim().toLowerCase(); }
 function quoteMatches(q, fromText, toText) {
   return !!q && normText(q.fromText) === normText(fromText) && normText(q.toText) === normText(toText);
 }
-
 function diaSide() {
   if (typeof diaManual !== "undefined" && diaManual) return diaManual;
   var f = $("bFlight") ? $("bFlight").value.trim().toUpperCase() : "";
@@ -1429,11 +1130,6 @@ function snapDIA(p) {
   p.lat = s.lat; p.lng = s.lng; p.isAirport = true;
   return p;
 }
-/* A picked place becomes address, name and coordinates read from its
-   geometry. A DIA pick snaps to the terminal coordinates, and if the
-   picked text does not name the airport, the field shows the one
-   canonical DIA address while routing still uses the snapped
-   coordinates. */
 function normPlace(input, place) {
   if (!place || !place.geometry || !place.geometry.location) return null;
   var p = {
@@ -1454,8 +1150,6 @@ function normPlace(input, place) {
   p.display = p.address;
   return p;
 }
-
-/* ---------- routing ---------- */
 function runRoute(pickup, stop, dropoff, done) {
   var ds = new google.maps.DirectionsService();
   var req = {
@@ -1474,7 +1168,6 @@ function runRoute(pickup, stop, dropoff, done) {
     done({ miles: miles, mins: mins, result: result });
   });
 }
-
 function setMarker(slot, place) {
   var cur = slot === "a" ? mkA : mkB;
   if (cur) { cur.setMap(null); cur = null; }
@@ -1488,13 +1181,6 @@ function widgetPoints() {
   if (placeById.qDropoff) pts.push(placeById.qDropoff);
   return pts;
 }
-/* Route painting mirrors the reference widget: the DirectionsRenderer
-   keeps Google's own styling (the standard blue route line and the
-   A / B lettered pins) — no custom polyline, no suppressed markers.
-   Framing stays this page's standing fix: preserveViewport on the
-   renderer plus ONE explicit fitBounds of the route's own bounds
-   with 32px padding, so the whole route sits in the map box with
-   surrounding area and the renderer never reframes on its own. */
 function paintMap(result) {
   if (!gMap) return;
   if (dirRenderer) { dirRenderer.setMap(null); dirRenderer = null; }
@@ -1523,11 +1209,6 @@ function paintMap(result) {
     gMap.fitBounds(b, 32);
   }
 }
-
-/* ---------- widget fare line (reference format) ---------- */
-/* The booked-by-request fare line (the admin-request gate, with
-   this site's own number) — shared by the route quote and the
-   geometry quote. */
 var REQUEST_HTML = 'This trip is booked by request. Call or text <a href="tel:+17203264652" style="color:inherit;font-weight:700;text-decoration:underline">(720) 326-4652</a> and we will quote it for you.';
 function refreshWidgetFare() {
   gfRefresh(null);
@@ -1537,6 +1218,11 @@ function refreshWidgetFare() {
   if (pricingBroken) {
     el.hidden = false;
     el.innerHTML = 'Prices could not load on this copy of the page. <a href="index.html" style="color:inherit;font-weight:700;text-decoration:underline">Tap to reload the page</a>';
+    return;
+  }
+  if (fareTbc()) {
+    if ($("qPickup").value.trim() && $("qDropoff").value.trim()) { el.hidden = false; el.textContent = "Fare to be confirmed. We'll text you your fare before the ride."; }
+    else { el.hidden = true; el.textContent = ""; }
     return;
   }
   var svc = state.service;
@@ -1569,14 +1255,6 @@ function refreshWidgetFare() {
   el.hidden = true;
   el.textContent = "";
 }
-
-/* ---------- booking view (user, 2026-11-18 11:03 MST) ----------
-   While a fare is on screen the rider is booking, not browsing:
-   the page switches to the booking view (body.bk-on — headline
-   aside, tighter top air, compact form tier, the map takes the
-   freed space; see the layout style block). The fare line's
-   hidden flag is the single source of truth, watched here so
-   no fare code path has to know about the layout. */
 (function () {
   var qf = $("qFare");
   if (!qf) return;
@@ -1584,26 +1262,11 @@ function refreshWidgetFare() {
   var bkApply = function () {
     var on = !qf.hidden;
     document.body.classList.toggle("bk-on", on);
-    /* Anchor the booking view at the top (FIX-7, user
-       2026-11-19 06:50 MST): engaging bk-on hides the headline;
-       with the scroll position kept, the view then lands
-       part-way down the map with the vehicle slideshow pulled
-       up under Continue (his screenshot: headline gone, map
-       cut, slideshow filling the lower third). On the off->on
-       transition, restore the top, so the booking view opens
-       on the map and its route line with the slideshow below
-       the fold. */
     if (on && !bkWasOn) { try { window.scrollTo(0, 0); } catch (e) {} }
     bkWasOn = on;
   };
   var bkDeferred = false;
   var bkSync = function () {
-    /* Picker guard (owner, 2026-11-19): toggling the booking
-       view reflows the whole form; if that lands while the
-       rider's Date/Time picker is open (the route can settle
-       in that window), the reflow can dismiss the picker
-       before a value is picked. Defer the toggle until the
-       picker field blurs, then apply it. */
     var ae = document.activeElement;
     if (ae && (ae.id === "qDate" || ae.id === "qTime")) { bkDeferred = true; return; }
     bkApply();
@@ -1615,15 +1278,6 @@ function refreshWidgetFare() {
   });
   bkSync();
 })();
-
-/* Geometry-only pricing, resolved the moment both places are
-   picked — no Directions round-trip. In the snapshot the mountain
-   flat fares, the stadium flat and the admin-request gate are all
-   decided by place geometry (priceRide applies them over any meter
-   fare), so a flat-priced ride never waits for its route. fare
-   stays null while the meter governs (the fare then genuinely
-   needs the route distance) and for the stadium $200 minimum
-   (the max of the meter fare and $200). */
 function computeGeoQuote() {
   geoQuote = null;
   var p = placeById.qPickup, d = placeById.qDropoff;
@@ -1645,22 +1299,6 @@ function computeGeoQuote() {
   };
   } catch (e) { geoQuote = null; }
 }
-
-/* ---------- hourly eligibility (owner, 2026-11-20) ----------
-   Hourly is a Denver-metro product only, and flat-fare towns are
-   flat-only: hourly prices a ride ONLY when both endpoints pass
-   the same coverage test as the by-request gate AND no flat-fare
-   zone governs the ride AND no stadium / venue zone governs it
-   either (venue extension, owner 2026-11-20). Judged from the
-   picked places (their resolved geometry, through the pricing
-   snapshot), never from typed text. With both places picked the
-   snapshot's hourlyEligibility() decides the pair; with only one
-   place picked, that endpoint alone can already settle it — a
-   flat-zone endpoint, a venue endpoint, or an endpoint covered
-   by nothing blocks hourly whatever the other end turns out to
-   be. Returns null when hourly may price the ride, else
-   {kind:"flat", mountain}, {kind:"venue", stadium} or
-   {kind:"gate"}. */
 function hourlyBlock() {
   var p = placeById.qPickup, d = placeById.qDropoff;
   if (!p && !d) return null;
@@ -1683,19 +1321,12 @@ function hourlyBlock() {
   if (!FARE_CONFIG.endpointCovered(one.lat, one.lng, one.address || "")) return { kind: "gate" };
   return null;
 }
-/* When hourly is blocked for the picked ride, the form falls
-   back to Point To Point: the flat fare, the venue fare (or the
-   by-request gate) then shows through the normal route pricing,
-   the hours picker leaves the booking sheet, and the booking
-   records that fare with no hours. Quiet by design — no error
-   scolding; the fare line itself explains the price. */
 function enforceHourlyRule() {
   if (state.service !== "hourly") return false;
   if (!hourlyBlock()) return false;
   setService("standard");
   return true;
 }
-
 function routeWidget() {
   if (!mapsReady) { refreshWidgetFare(); return; }
   refreshFlightFields();
@@ -1732,24 +1363,12 @@ function routeWidget() {
     refreshWidgetFare();
     updatePrice();
    } catch (e) {
-    /* A throw inside this callback (pricing is called here)
-       must land in the route-failure state, never in an endless
-       pending state: on 2026-11-18 a stale cached pricing
-       snapshot without priceRide killed this callback on the
-       owner's phone and Continue sat on "Pricing..." forever
-       with no route line and no fare. */
     if (seq !== routeSeq) return;
     routeQuote = null; routeFailed = true; paintMap(null);
     flagMsg($("qDropoff"), "We could not find a route between those addresses. Check them and try again.", false);
     refreshWidgetFare();
    }
   });
-  /* Bounded wait: if the Directions answer never comes back at
-     all and the ride is STILL genuinely pending when the timer
-     fires (no route quote, no flat geometry quote, no gate
-     decision), it lands in the same route-failure state as a
-     failed route. Flat-priced rides are never pending here, so
-     they are never false-flagged. */
   setTimeout(function () {
     if (seq !== routeSeq) return;
     if (!routePending()) return;
@@ -1760,17 +1379,14 @@ function routeWidget() {
 }
 function widgetRouteReady() {
   if (!ROUTE_SERVICES[state.service]) return true;
+  if (mapsDown) return true;
   if (quoteMatches(routeQuote, $("qPickup").value, $("qDropoff").value)) return !routeQuote.openCountry;
   if (quoteMatches(geoQuote, $("qPickup").value, $("qDropoff").value)) return !geoQuote.openCountry && geoQuote.fare != null;
   return false;
 }
-/* A normal wait is not an error: while a meter fare genuinely
-   needs its route, Continue shows "Pricing…" and is disabled —
-   no red flag on any field. Flat-priced rides resolve from
-   geometry (computeGeoQuote) and never enter this state, and the
-   admin-request gate is a decision, not a wait. */
 function routePending() {
   if (!ROUTE_SERVICES[state.service]) return false;
+  if (mapsDown) return false;
   if (!placeById.qPickup || !placeById.qDropoff) return false;
   if (routeFailed) return false;
   if (quoteMatches(routeQuote, $("qPickup").value, $("qDropoff").value)) return false;
@@ -1792,28 +1408,6 @@ function clearRouteState() {
   paintMap(null);
   refreshWidgetFare();
 }
-/* ---------- guided flow: green-done + glowing next ----------
-   The owner's order (2026-11-18): a finished field turns green,
-   the flow moves on its own to the next REQUIRED field, and that
-   field carries the gf-next ring: a thin gold light travelling
-   the box's own border line (2.8s circuit; steady under reduced
-   motion; re-specified by the owner 2026-11-19). The walk covers required fields only: the optional
-   flight-number field is never a target and is never focused by
-   the flow, though a rider can still tap into it directly.
-   Validity mirrors the page's own rules: a route-service address
-   counts when its place is picked (free text counts for hourly),
-   the out-of-area gate makes the drop-off NOT valid (it is an
-   error state, never green), the DIA pickup side counts while
-   shown (it arrives pre-set from the terminal snap, like Bags),
-   and the sheet uses the confirm handler's own name / phone /
-   email / consent rules (step 2 ends at the consent box, which
-   the confirm validator requires — Confirm's ready-glow waits
-   for it). The focus advance is guarded: it moves only while
-   focus is still on the just-completed field, or on no field. Exactly one field glows page-wide: the sheet's
-   next is suppressed while the sheet is closed, the widget's
-   while it is open. The red error flag always wins visually
-   (the CSS guards on :not(.invalid)); an invalid field simply
-   stops reading as done here until it is fixed. */
 function gfFieldWrap(el) { return el && el.closest ? el.closest(".field") : null; }
 function gfGateOpen() {
   var p = $("qPickup").value, d = $("qDropoff").value;
@@ -1823,12 +1417,12 @@ function gfGateOpen() {
 }
 function gfWidgetValid(id) {
   var el = $(id); if (!el) return false;
-  if (id === "qPickup") return state.service === "hourly" ? !!el.value.trim() : !!placeById.qPickup;
+  if (id === "qPickup") return (state.service === "hourly" || mapsDown) ? !!el.value.trim() : !!placeById.qPickup;
   if (id === "qDropoff") {
     if (gfGateOpen()) return false;
-    return state.service === "hourly" ? !!el.value.trim() : !!placeById.qDropoff;
+    return (state.service === "hourly" || mapsDown) ? !!el.value.trim() : !!placeById.qDropoff;
   }
-  if (id === "qStop") return !!placeById.qStop;
+  if (id === "qStop") return mapsDown ? !!el.value.trim() : !!placeById.qStop;
   if (id === "qDate" || id === "qTime" || id === "qDiaSide") return !!el.value;
   return false;
 }
@@ -1894,55 +1488,20 @@ function gfRefresh(sourceId) {
   var sBtn = $(gfSheetStep() === "2" ? "confirmBtn" : "toStep3");
   if (sBtn) sBtn.classList.toggle("gf-done", sheetOpen && !sNext);
   if (!sourceId) return;
-  /* Picker guard (owner, 2026-11-19): while Date or Time has
-     focus its iOS picker is open, and any programmatic scroll
-     or focus move in that window can dismiss the picker before
-     the rider picks — his report: "it closes by itself after
-     tapping before it gets picked". While a picker is up, the
-     flow only repaints the green/glow classes above; it never
-     scrolls and never moves focus. */
   var ae0 = document.activeElement;
   if (ae0 && (ae0.id === "qDate" || ae0.id === "qTime")) return;
   var target = null;
   if (!sheetOpen && wOrder.indexOf(sourceId) !== -1 && gfWidgetValid(sourceId) && wNext) target = $(wNext);
   if (sheetOpen && sOrder.indexOf(sourceId) !== -1 && gfSheetValid(sourceId) && sNext) target = $(sNext);
   if (target) {
-    /* Focus guard: advance only while focus is still on the field
-       that was just completed, or on no field at all (the body).
-       If the rider has already tapped or tabbed to another field,
-       their focus is never fought. */
     var ae = document.activeElement, srcEl = $(sourceId);
     if (ae !== target && (!ae || ae === document.body || ae === srcEl)) {
-      /* Date and Time are never scrolled to or focused by the
-         flow: on iOS, focusing one opens its picker, and even
-         smooth-scrolling its wrap while the rider taps it can
-         dismiss the picker mid-presentation (the 2026-11-19
-         self-closing report; the wedge round had only stopped
-         the focus, not the scroll). They carry the glow only;
-         a real tap opens them. */
       if (target.id !== "qDate" && target.id !== "qTime") {
         var w = gfFieldWrap(target);
         if (w && w.scrollIntoView) {
-          /* Scroll only when the next field is not already fully
-             on screen (FIX-6, user 2026-11-19): scrollIntoView
-             with block:"center" on an already-visible field yanks
-             the whole one-screen first view upward — on a fresh
-             load, the current-location pickup fill advanced to
-             the drop-off and dragged the page up with it, pulling
-             the vehicle slideshow into the first screen and the
-             headline's first line off the top (his 05:04
-             screenshot). When the field sits behind the keyboard
-             or off the edge, the scroll still happens as before. */
           var r = null;
           try { r = w.getBoundingClientRect ? w.getBoundingClientRect() : null; } catch (e) {}
           var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 0;
-          /* Booking view (FIX-7, user 2026-11-19 06:50 MST):
-             while bk-on is up, the advance never scrolls the
-             page — every booking-view field already sits on the
-             one screen, and a scroll here can only drag the map
-             out of view and pull the vehicle slideshow in under
-             Continue (his screenshot). The booking sheet's own
-             walk (sheetOpen) is unaffected. */
           var bkOn = !sheetOpen && document.body && document.body.classList && document.body.classList.contains("bk-on");
           if (!bkOn && (!r || !vh || r.top < 8 || r.bottom > vh - 8)) w.scrollIntoView({ behavior: "smooth", block: "center" });
         }
@@ -1951,10 +1510,6 @@ function gfRefresh(sourceId) {
     }
   }
 }
-/* Completion events: selects / date / time advance on change;
-   text fields advance on blur-with-a-valid-value and only
-   re-sync on input, so focus is never yanked mid-typing. Place
-   picks advance from bindAc's place_changed (gfRefresh(key)). */
 ["qDate", "qTime", "qDiaSide", "bPax", "bBags", "bHours", "bConsent"].forEach(function (id) {
   var el = $(id); if (el) el.addEventListener("change", function () { gfRefresh(id); });
 });
@@ -1963,9 +1518,6 @@ function gfRefresh(sourceId) {
   el.addEventListener("blur", function () { gfRefresh(id); });
   el.addEventListener("input", function () { gfRefresh(null); });
 });
-
-
-/* ---------- service + mode toggle ---------- */
 function setMode(hourly) {
   var p = $("modeP2P"), h = $("modeHourly");
   if (!p || !h) return;
@@ -1973,15 +1525,7 @@ function setMode(hourly) {
   h.classList.toggle("on", hourly); h.setAttribute("aria-pressed", hourly ? "true" : "false");
 }
 function setService(k) {
-  /* No Service select anymore (owner, 2026-11-19): the service
-     lives only in state — the generic "standard" ride unless a
-     service card's Book this (or the Hourly toggle) sets one. */
   k = k || "standard";
-  /* Hourly never takes a flat-fare, venue or gated ride (owner,
-     2026-11-20): asking for hourly with such a ride picked lands
-     on Point To Point instead, where the flat fare, the venue
-     fare — or the by-request gate — shows through the normal
-     route pricing. */
   if (k === "hourly" && hourlyBlock()) k = "standard";
   state.service = k;
   setMode(k === "hourly");
@@ -1992,17 +1536,10 @@ function setService(k) {
   updatePrice();
   refreshWidgetFare();
 }
-/* service cards: Book this (mirrors the reference data-book handler) —
-   preselect the service in the top form (setService also switches
-   the form to Hourly mode for the hourly card), then scroll the
-   form into view and focus the pickup field. A named function so
-   the DOM-stub smoke harness can drive it with fake buttons. */
 function wireBookButtons(){document.querySelectorAll("[data-book]").forEach(function(b){b.addEventListener("click",function(){setService(b.getAttribute("data-book"));if(typeof tryOpenSheetFromWidget==="function"&&tryOpenSheetFromWidget())return;var f=$("quickForm");if(f)f.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){var p=$("qPickup");if(p)p.focus({preventScroll:true})},550)})})}
 wireBookButtons();
 $("modeP2P").addEventListener("click", function () { setService(state.service === "hourly" ? "standard" : state.service); });
 $("modeHourly").addEventListener("click", function () { setService("hourly"); });
-
-/* ---------- swap + stop + clear ---------- */
 $("swapBtn").addEventListener("click", function () {
   var a = $("qPickup").value;
   $("qPickup").value = $("qDropoff").value;
@@ -2040,8 +1577,6 @@ function wireClear(btnId, inputId, key) {
 wireClear("clear-qPickup", "qPickup", "qPickup");
 wireClear("clear-qDropoff", "qDropoff", "qDropoff");
 wireClear("clear-qStop", "qStop", "qStop");
-
-/* ---------- airport / flight / airline state ---------- */
 function pickupAirport() {
   try {
     var names = ["denver international", "centennial airport", "rocky mountain metro", "colorado air and space", "boulder municipal", "erie municipal"];
@@ -2084,24 +1619,13 @@ function toggleEndFields(end, show) {
   var o = $("fboOtherField" + end); if (o) o.classList.toggle("show", !!show && !!sel && sel.value === "Other");
 }
 function refreshFlightFields() {
-  /* This sync is cosmetic (field visibility + guides). It sits on
-     the same call stacks as pricing (bindAc place_changed ->
-     routeWidget), so it must never throw into them: a device
-     quirk here once left a fully-picked form with no fare, no
-     route and a dead Continue. The body is fully guarded. */
   try {
   var info = pickupAirport();
   var ff = $("flightField"); if (ff) ff.classList.toggle("show", !!info.diaPickup);
   var sf = $("diaSideField"); if (sf) sf.classList.toggle("show", !!info.diaPickup);
   var qf = $("qDiaSideField"); if (qf) qf.classList.toggle("show", !!info.diaPickup);
   var qg = $("qDiaGuide"); if (qg) qg.textContent = info.diaPickup ? ("DIA pickup: Level 5, Island 2, " + endSide("qPickup") + " side") : "";
-  /* The step-1 airline select obeys the same airport-PICKUP-only
-     rule as the sheet and the flight field (user, 2026-11-17):
-     shown only while the selected pickup place is an airport. */
   var af = $("airlineField"); if (af) af.classList.toggle("show", qzPickupIsAirport());
-  /* The drop-off select mirrors it for an airport DROP-OFF
-     (owner, 2026-11-19): shown only while the selected drop-off
-     place is an airport, on the same detection. */
   var adf = $("airlineDropoffField"); if (adf) adf.classList.toggle("show", qzDropoffIsAirport());
   var pg = $("diaPickupGuide");
   if (pg) { pg.hidden = !info.diaPickup; if (info.diaPickup) pg.textContent = "DIA pickup: Level 5, Island 2, " + endSide("qPickup") + " side"; }
@@ -2109,11 +1633,6 @@ function refreshFlightFields() {
   if (dg) { dg.hidden = !info.diaDropoff; if (info.diaDropoff) dg.textContent = "DIA drop off: Level 6, " + endSide("qDropoff") + " side"; }
   toggleEndFields("Pickup", info.pickupAirport && !info.diaPickup);
   toggleEndFields("Dropoff", info.dropoffAirport && !info.diaDropoff);
-  /* Airline state lives only in the airport-pickup flow: whenever
-     the pickup is not an airport, a held airline is cleared here —
-     this funnel runs on every pickup change (pick, typing, clear,
-     swap), including while the booking sheet is open, where the
-     sheet gate deliberately stays out of the way. */
   if (!qzPickupIsAirport() && diaAirline) clearAirline();
   if (!qzDropoffIsAirport() && dropAirline) clearDropAirline();
   refreshDiaSideUI();
@@ -2163,27 +1682,12 @@ function applyDiaDropoff(side, name) {
   updatePrice();
   refreshFlightFields();
 }
-
-/* Airline clearing, shared by every surface (sheet gate, step-1
-   select, field refresh): the chosen airline is dropped, the
-   step-1 select re-syncs, and a terminal snap that the airline
-   choice applied to a DIA drop-off is reverted to the page's
-   default no-airline handling — snapDIA() (the diaSide() snap)
-   and the canonical DIA address, exactly what a plain DIA pick
-   produces. A drop-off whose address carries no airline suffix
-   was never airline-snapped and is left exactly as picked. */
 function clearAirline() {
   var name = diaAirline;
   diaAirline = null;
   if (name) revertDiaDropoffSnap(name);
   syncAirlineUI();
 }
-/* Drop-off airline clearing, the mirror of clearAirline():
-   the chosen drop-off airline is dropped, the step-1 drop-off
-   select re-syncs, and a terminal snap that the choice applied
-   to a DIA drop-off is reverted (revertDiaDropoffSnap keeps the
-   pickup airline's snap when one is still held, else the
-   default no-airline handling). */
 function clearDropAirline() {
   var name = dropAirline;
   dropAirline = null;
@@ -2194,10 +1698,6 @@ function revertDiaDropoffSnap(name) {
   var pl = placeById.qDropoff;
   if (!pl || !isDIAPlace(pl)) return;
   if ((pl.address || "").indexOf(", " + name) === -1) return;
-  /* If the other end still holds an airline, its snap is the
-     one that stays (the two choices never clobber each other);
-     the caller has already dropped the cleared one, so whatever
-     remains held is the other end's. */
   var remain = dropAirline || diaAirline;
   if (remain) { applyDiaDropoff(GA_TERM[remain] || "east", remain); return; }
   snapDIA(pl);
@@ -2207,12 +1707,6 @@ function revertDiaDropoffSnap(name) {
   routeWidget();
   updatePrice();
 }
-
-/* Flight number field (widget): visible only while the SELECTED
-   pickup place is an airport — the flags normPlace sets for ANY
-   airport (isAnyAirport / isAirport), never raw typed text. Hiding
-   clears the value, so a stale flight number can never ride along.
-   The step-1 flight field mirrors the same value. */
 function qzPickupIsAirport() {
   var p = placeById.qPickup;
   return !!(p && (p.isAnyAirport || p.isAirport));
@@ -2232,23 +1726,12 @@ function qzFlightSync() {
 }
 $("qzFlight").addEventListener("input", function () { var bf = $("bFlight"); if (bf) bf.value = $("qzFlight").value; });
 $("bFlight").addEventListener("input", function () { var qf = $("qzFlight"); if (qf) qf.value = $("bFlight").value; });
-
-/* ---------- DIA airline picker (reference sheet, verbatim data) ---------- */
 var GA_ALL = ['Aer Lingus','Aeromexico','Air Canada','Air France','Alaska Airlines','American Airlines','British Airways','Condor','Delta','Edelweiss','Frontier Airlines','Iberia','Japan Airlines','KLM','Lufthansa','Norse Atlantic','Southwest Airlines','Spirit Airlines','Sun Country','United Airlines','Volaris','WestJet'];
 var GA_POPULAR = ['Delta','Southwest Airlines','Frontier Airlines','United Airlines','American Airlines','Alaska Airlines'];
 var GA_LOGO = {'Aer Lingus':'EI','Aeromexico':'AM','Air Canada':'AC','Air France':'AF','Alaska Airlines':'AS','American Airlines':'AA','British Airways':'BA','Condor':'DE','Delta':'DL','Edelweiss':'WK','Frontier Airlines':'F9','Iberia':'IB','Japan Airlines':'JL','KLM':'KL','Lufthansa':'LH','Norse Atlantic':'N0','Southwest Airlines':'WN','Spirit Airlines':'NK','Sun Country':'SY','United Airlines':'UA','Volaris':'Y4','WestJet':'WS'};
 var GA_TERM = { 'Alaska Airlines':'east','American Airlines':'east','Air Canada':'east','Aer Lingus':'east','Condor':'east','Frontier Airlines':'east','Iberia':'east','Japan Airlines':'east','JetBlue':'east','KLM':'east','Norse Atlantic':'east','Southwest Airlines':'east','Sun Country':'east','Volaris':'east','WestJet':'east','Aeromexico':'west','Air France':'west','British Airways':'west','Delta':'west','Edelweiss':'west','Lufthansa':'west','Spirit Airlines':'west','United Airlines':'west' };
 var diaAirline = null, diaAirlineSkipped = false;
-/* Drop-off airline state (owner, 2026-11-19): a second,
-   independent trio mirroring the pickup one, plus gaTarget —
-   which end the one shared picker sheet is currently asking
-   about ("pickup" or "dropoff"). Both ends can hold an airline
-   at once; neither choice writes the other's state. */
 var dropAirline = null, dropAirlineSkipped = false, dropGateDone = false, gaTarget = "pickup";
-/* Set once Continue has asked about the airline for the current
-   address picks, so a Skip at Continue lets the next Continue
-   through (the reference behavior: skipping dismisses the sheet
-   until Continue, which asks once more). */
 var diaGateDone = false;
 function gaRender(q) {
   var el = $("airlineList");
@@ -2291,10 +1774,6 @@ function gaClose() {
   document.body.classList.remove("airline-open");
 }
 function gaSelect(name) {
-  /* Drop-off flow (owner, 2026-11-19): a selection is recorded
-     only while the drop-off is an airport; it writes ONLY the
-     drop-off state, and a DIA drop-off snaps to this airline's
-     terminal side. The pickup airline is never touched. */
   if (gaTarget === "dropoff") {
     if (!qzDropoffIsAirport()) { gaClose(); return; }
     dropAirline = name;
@@ -2307,9 +1786,6 @@ function gaSelect(name) {
     gaClose();
     return;
   }
-  /* A selection is recorded only in the airport-pickup flow: if
-     the pickup is no longer an airport, the tap is ignored and
-     nothing is recorded. */
   if (!qzPickupIsAirport()) { gaClose(); return; }
   diaAirline = name;
   diaAirlineSkipped = false;
@@ -2329,9 +1805,6 @@ $("airlineSearch").addEventListener("input", function () { gaRender($("airlineSe
 $("airlineSkip").addEventListener("click", function () { if (gaTarget === "dropoff") dropAirlineSkipped = true; else diaAirlineSkipped = true; gaClose(); });
 $("airlineBack").addEventListener("click", function () { if (gaTarget === "dropoff") dropAirlineSkipped = true; else diaAirlineSkipped = true; gaClose(); });
 $("bAirline").addEventListener("change", function () {
-  /* Same guard as gaSelect: outside the airport-pickup flow a
-     change here records nothing (the field is hidden then); the
-     refresh clears any held airline instead. */
   if (!qzPickupIsAirport()) { refreshFlightFields(); return; }
   var v = $("bAirline").value;
   diaAirline = v || null;
@@ -2343,9 +1816,6 @@ $("bAirline").addEventListener("change", function () {
   refreshFlightFields();
 });
 $("bAirlineDropoff").addEventListener("change", function () {
-  /* Same guard as the pickup select: outside the airport
-     drop-off flow a change records nothing (the field is hidden
-     then); the refresh clears any held drop-off airline. */
   if (!qzDropoffIsAirport()) { refreshFlightFields(); return; }
   var v = $("bAirlineDropoff").value;
   if (!v) { clearDropAirline(); refreshFlightFields(); return; }
@@ -2362,22 +1832,6 @@ $("bFboDropoff").addEventListener("change", function () { refreshFlightFields();
   var dsel = $("bAirlineDropoff");
   if (dsel) dsel.innerHTML = '<option value="">Choose your airline</option>' + GA_ALL.map(function (n) { return '<option value="' + n + '">' + n + '</option>'; }).join("");
 })();
-/* The airline sheet asks when an airport PICKUP is chosen —
-   the standing rule (user, 2026-11-17 22:53 MST): the airline
-   choose option and the flight-number field appear only when the
-   rider's PICKUP address is an airport (any airport), on the same
-   detection that shows the flight-number field. Skipping
-   dismisses it until Continue, which asks again (airport pickups
-   only). When the pickup stops being an airport, any chosen
-   airline is cleared and an open sheet is closed, so no stale
-   airline can ride along.
-   EXTENDED 2026-11-19 (FIX-10, the owner's order): the sheet
-   ALSO asks when an airport DROP-OFF is chosen, as its own
-   independent flow (airlineGateDropoff below) — his test had a
-   street pickup and a DIA drop-off, so no airline choice ever
-   appeared. The flight-number field stays pickup-only, exactly
-   as in the reference page, whose drop-off airline pairs with
-   the terminal snap, not a flight number. */
 function airlineGatePickup() {
   if (document.body.classList.contains("book-open")) return;
   if (qzPickupIsAirport()) {
@@ -2389,14 +1843,6 @@ function airlineGatePickup() {
     gaClose();
   }
 }
-/* The drop-off gate, the mirror of airlineGatePickup(): the
-   sheet asks when an airport drop-off is chosen and no drop-off
-   airline decision exists yet for these picks. Skipping
-   dismisses it until Continue, which asks again. When the
-   drop-off stops being an airport, the drop-off airline is
-   cleared and a sheet asking about the drop-off is closed, so
-   no stale drop-off airline can ride along. The pickup state
-   is never touched here. */
 function airlineGateDropoff() {
   if (document.body.classList.contains("book-open")) return;
   if (qzDropoffIsAirport()) {
@@ -2417,16 +1863,10 @@ function airlineGateDropoff() {
     refreshFlightFields();
   });
 });
-
-/* ---------- price + steps ---------- */
 function calcPrice() {
   var s = SERVICES[state.service];
   if (!s) return 0;
   if (state.service === "hourly") {
-    /* The fare computation itself refuses hourly for a flat-fare,
-       venue or gated ride (owner, 2026-11-20), whatever state the
-       form is in: the flat or venue amount governs; a gated ride
-       has no price. */
     var hb = hourlyBlock();
     if (!hb) { var h = parseInt($("bHours").value || "2", 10); return FARE_CONFIG.hourlyFare(h); }
     if (hb.kind === "gate") return 0;
@@ -2483,15 +1923,15 @@ function updatePrice() {
   else if (gq && gq.mountain) { meta += ", " + ((gq.mountain.name === "Colorado Springs" || gq.mountain.name === "Fort Collins" || gq.mountain.name === "Castle Rock" || gq.mountain.name === "Evergreen" || gq.mountain.name === "Loveland") ? "Flat fare" : "Mountain fare") + ": " + gq.mountain.name + ", flat $" + fmtMoney(gq.mountain.amount); }
   else if (gq && gq.stadium) { meta += ", Stadium fare: " + gq.stadium.name + ", flat $200"; }
   var unpriced = !!ROUTE_SERVICES[state.service] && !rq && !(gq && gq.fare != null) && !routeFailed && mapsReady;
-  var amtTxt = unpriced ? "Not priced yet" : ("$" + fmtMoney(state.price));
-  var metaTxt = unpriced ? "Your fare is set once your route is priced. Go back and pick your addresses from the list." : meta;
+  var tbc = fareTbc() && !rq && !(gq && gq.fare != null);
+  var amtTxt = tbc ? "Fare to be confirmed" : unpriced ? "Not priced yet" : ("$" + fmtMoney(state.price));
+  var metaTxt = tbc ? meta + ". The map did not load, so we'll text you your fare before the ride." : unpriced ? "Your fare is set once your route is priced. Go back and pick your addresses from the list." : meta;
   ps.innerHTML = '<div class="sum-top"><div><span class="sum-lbl">Flat total</span><b class="sum-amt">' + amtTxt + '</b></div><div class="sum-svc">' + s.name + '</div></div><div class="sum-route">' + escHtml(shortPlace(bk.pickup, "qPickup")) + ' to ' + escHtml(shortPlace(bk.dropoff, "qDropoff")) + '</div><div class="sum-meta">' + escHtml(metaTxt) + '</div>';
   rs.innerHTML = '<b>' + amtTxt + '</b>, ' + escHtml(shortPlace(bk.pickup, "qPickup")) + ' to ' + escHtml(shortPlace(bk.dropoff, "qDropoff")) + ', ' + escHtml(fmtDate(bk.date) + (bk.time ? ", " + fmtTime(bk.time) : ""));
 }
 $("bPax").addEventListener("change", function () { updatePrice(); });
 $("bBags").addEventListener("change", function () { updatePrice(); });
 $("bHours").addEventListener("change", function () { updatePrice(); });
-
 function goStep(n) {
   var steps = document.querySelectorAll(".bstep");
   for (var i = 0; i < steps.length; i++) {
@@ -2521,8 +1961,6 @@ function closeBookView() {
   var top = $("quickForm");
   if (top) top.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-
-/* ---------- widget Continue ---------- */
 $("quickForm").addEventListener("submit", function (e) {
   e.preventDefault();
   if (pricingBroken) { try { location.reload(); } catch (e2) {} return; }
@@ -2546,16 +1984,8 @@ $("quickForm").addEventListener("submit", function (e) {
     else if (!placeById.qDropoff) { flagMsg($("qDropoff"), "Please pick your drop off from the address list so we can price your ride.", false); flagField($("qDropoff"), true); }
     else if (routeFailed) { flagMsg($("qDropoff"), "We could not find a route between those addresses. Check them and try again.", false); flagField($("qDropoff"), true); }
     else {
-      /* Both places are picked, the route did not fail, yet no
-         quote matches: the pricing pass was interrupted before
-         it could store a quote. Recompute once, right now,
-         instead of leaving Continue silently dead — a flat ride
-         resolves from geometry on this same tap. */
       routeWidget();
     }
-    /* Both places are picked and the route is still pricing: a
-       normal wait, not an error — no flag. Continue already shows
-       "Pricing…" and is disabled until the fare lands. */
     if (!widgetRouteReady()) return;
   }
   bk.pickup = $("qPickup").value;
@@ -2564,8 +1994,6 @@ $("quickForm").addEventListener("submit", function (e) {
   bk.time = $("qTime").value;
   openBookView();
 });
-
-/* ---------- step navigation + confirm ---------- */
 function validateSUV(advance) {
   var bad = null;
   if (!$("bPax").value) { flagField($("bPax"), false); bad = $("bPax"); }
@@ -2583,7 +2011,6 @@ var backBtns = document.querySelectorAll("[data-back]");
 for (var bi = 0; bi < backBtns.length; bi++) {
   backBtns[bi].addEventListener("click", function () { goStep(1); });
 }
-
 var QZ_LS = "bbl_quotes_v1";
 var QZ_LS_BOOKS = "bbl_bookings_v1";
 $("bookForm").addEventListener("submit", function (e) { e.preventDefault(); });
@@ -2622,7 +2049,7 @@ $("confirmBtn").addEventListener("click", function () {
     mode: state.service === "hourly" ? "hourly" : "point-to-point",
     passengers: parseInt($("bPax").value, 10) || 1,
     bags: bagsVal(),
-    notes: ($("bNotes").value || "").trim(),
+    notes: ((fareTbc() && !rq ? "FARE TO BE CONFIRMED (map did not load for the rider; text them the fare). " : "") + ($("bNotes").value || "").trim()).trim(),
     fare: state.price,
     miles: rq ? rq.miles : null,
     mins: rq ? rq.mins : null,
@@ -2671,17 +2098,13 @@ $("confirmBtn").addEventListener("click", function () {
   if (rec.airline) rows.push(["Airline", rec.airline]);
   if (rec.airlineDropoff) rows.push(["Drop off airline", rec.airlineDropoff]);
   rows.push(["Passengers", String(rec.passengers)]);
-  if (rec.fare != null) rows.push(["Your fare", "$" + fmtMoney(rec.fare) + (rec.miles != null ? " (" + rec.miles.toFixed(1) + " mi)" : "")]);
-  if (rec.notes) rows.push(["Notes", rec.notes]);
+  if (fareTbc() && !rq) rows.push(["Your fare", "To be confirmed by text"]);
+  else if (rec.fare != null) rows.push(["Your fare", "$" + fmtMoney(rec.fare) + (rec.miles != null ? " (" + rec.miles.toFixed(1) + " mi)" : "")]);
+  var riderNotes = ($("bNotes").value || "").trim();
+  if (riderNotes) rows.push(["Notes", riderNotes]);
   $("qSummary").innerHTML = rows.map(function (r) { return "<div class='srow'><span>" + escHtml(r[0]) + "</span><b>" + escHtml(r[1]) + "</b></div>"; }).join("");
   $("confCode").textContent = code;
   $("riderMsg").textContent = "Boulder Black Line: You are booked " + fmtDate(rec.date) + ", " + fmtTime(rec.time) + ", " + shortPlace(rec.pickup, "qPickup") + " to " + shortPlace(rec.dropoff, "qDropoff") + ". Questions? Call (720) 326-4652.";
-  /* Owner-alert wiring (2026-11-19): the booking above already fired
-     the one Jotform submission (owner text + email, rider confirmation
-     email) and the server-side record inside recordBooking. This
-     optional button is only a convenience copy of the same request
-     the rider can text from their own phone; it stays hidden in demo
-     mode, where nothing leaves the device. */
   var _trb = $("textRequestBtn");
   if (_trb) {
     if (!window.BBL_BACKEND || BBL_BACKEND.demoMode) { _trb.hidden = true; }
@@ -2696,8 +2119,6 @@ $("confirmBtn").addEventListener("click", function () {
   done.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 $("bookAnother").addEventListener("click", function () {
-  /* Hand back the page exactly as it first loaded: blank widget,
-     idle map over the Denver metro, top of page. */
   var qf = $("quickForm"); if (qf) qf.reset();
   var bf = $("bookForm"); if (bf) { bf.reset(); bf.style.display = ""; }
   var sb = $("successBox"); if (sb) sb.classList.remove("show");
@@ -2720,14 +2141,36 @@ $("bookAnother").addEventListener("click", function () {
   gfRefresh(null);
   window.scrollTo(0, 0);
 });
-
-/* ---------- maps load ---------- */
-function qzMapsFailed() {
-  if (mapsReady) return;
+function qzMapsFailed(auth) {
+  if (mapsDown) return;
+  if (mapsReady && !auth) return;
+  mapsDown = true; mapsReady = false;
   var qmn = $("qMapNote");
-  if (qmn) { qmn.textContent = "Map could not load."; qmn.classList.add("qmap-failed"); }
+  if (qmn) {
+    qmn.textContent = "Map unavailable. Type your addresses and we'll confirm your fare by text.";
+    qmn.classList.add("qmap-failed");
+    qmn.style.display = ""; qmn.style.padding = "0 18px"; qmn.style.textAlign = "center"; qmn.style.lineHeight = "1.4";
+  }
+  var qm = $("qMap"); if (qm) qm.style.visibility = "hidden";
+  function unlock() {
+    ["qPickup", "qDropoff", "qStop"].forEach(function (id) {
+      var el = $(id); if (!el) return;
+      el.disabled = false; el.removeAttribute("disabled");
+      el.classList.remove("gm-err-autocomplete");
+      el.style.backgroundImage = "";
+      el.setAttribute("placeholder", QZ_ADDR_PH[id]);
+    });
+    var pcs = document.querySelectorAll(".pac-container");
+    for (var i = 0; i < pcs.length; i++) pcs[i].style.display = "none";
+  }
+  unlock();
+  setTimeout(unlock, 300); setTimeout(unlock, 1500);
+  ["qPickup", "qDropoff", "qStop"].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener("input", function () { refreshWidgetFare(); });
+  });
+  try { refreshWidgetFare(); } catch (e) {}
 }
-window.gm_authFailure = function () { qzMapsFailed(); };
+window.gm_authFailure = function () { qzMapsFailed(true); };
 function bindAc(id, key) {
   var inp = $(id); if (!inp) return;
   var ac = new google.maps.places.Autocomplete(inp, {
@@ -2750,10 +2193,6 @@ function bindAc(id, key) {
     gfRefresh(key);
   });
   inp.addEventListener("input", function () {
-    /* The autocomplete's own fill can surface as an input event
-       right after a pick (seen on iOS): while the field still
-       shows the picked address, that event is not an edit and
-       the pick stands. Only a real text change drops the place. */
     if (placeById[key] && inp.value === placeById[key].display) return;
     placeById[key] = null;
     if (key === "qPickup") { qzFlightSync(); airlineGatePickup(); }
@@ -2762,20 +2201,6 @@ function bindAc(id, key) {
     routeWidget();
   });
 }
-
-/* ---------- pickup starts at the rider's current location
-   (owner, 2026-11-19: "pickup address tab can be fresh load
-   with current location address at 1st by default") ----------
-   One shot per page load, right after the maps init: ask the
-   browser for the rider's position and reverse-geocode it into
-   the pickup field as a real picked place (same shape and same
-   downstream calls as an autocomplete pick, so pricing, the
-   flight gate and the guided flow all treat it identically).
-   It NEVER overwrites: if the rider has typed or picked
-   anything — or is typing in the field at that moment — it
-   stands down. Denied, unavailable or slow location is silent:
-   the field simply stays empty. The browser shows its own
-   one-time permission prompt; nothing is stored. */
 var geoDefaultTried = false;
 function maybeDefaultPickupFromLocation() {
   if (geoDefaultTried) return;
@@ -2816,55 +2241,9 @@ function maybeDefaultPickupFromLocation() {
           } catch (e) {}
         });
       } catch (e) {}
-    }, function () { /* denied / unavailable: leave the field empty */ }, { timeout: 8000, maximumAge: 60000 });
+    }, function () {  }, { timeout: 8000, maximumAge: 60000 });
   } catch (e) {}
 }
-/* ---------- address suggestions: a popup while typing
-   (user, 2026-11-18 11:01 MST; redone 2026-11-19) ----------
-   The first fix pinned Google's dropdown next to the field and
-   capped it to the space below; on the owner's phone that strip
-   is short, so the list still read as hidden — its top rows sat
-   under Safari's own form bar and the rest under the keyboard
-   (his 2026-11-19 screenshot: one row peeking out, the picked
-   address ghosted behind the bar). His ask: the suggestions
-   should POP UP while typing. So while an address field is
-   active, the open list becomes a popup panel pinned to the
-   TOP of the visual viewport — full width, up to 60% of the
-   visible height, every row reachable by scrolling the panel —
-   a place that never depends on where the field happens to sit
-   or how far the keyboard animation has run. Re-fits on typing,
-   on keyboard-driven viewport changes, and whenever Google
-   re-places the list; the fit signature carries the viewport
-   size, so a settled keyboard always re-fits.
-   AMENDED 2026-11-19 (FIX-6, user 05:11 MST): the popup no
-   longer opens over the map — it starts below the map's bottom
-   edge so the map and its route line stay visible while
-   typing; the viewport-top pin remains only as the fallback
-   for when the map has scrolled off the top.
-   AMENDED 2026-11-19 (FIX-7, user 06:50 MST): the popup also
-   never covers the field being typed in, and while an address
-   field is active the page keeps the map's top edge inside
-   the visual viewport (iOS's focus scroll can push it out
-   when the keyboard opens).
-   AMENDED 2026-11-19 (FIX-9, owner 07:46 MST, his screen
-   recording of the FIX-8 preview): the FIX-7 map restoration
-   fought iOS's own focus scroll. Its check compares
-   getBoundingClientRect().top (visual-viewport relative)
-   against visualViewport.offsetTop (layout relative) — two
-   coordinate systems that disagree exactly while the keyboard
-   animates — and every visualViewport resize/scroll event of
-   that animation re-ran it, so its instant scrollTo kept
-   yanking the page back against Safari's animated pan: four
-   visible bounces in about two seconds (frames: settled,
-   jump up, drop back, up, down, up, then settle). His order:
-   the box must not slide below the keyboard, no flickering,
-   no slow sliding — it has to be STABLE. So while an address
-   field is being typed in, the page now issues NO scroll of
-   its own at all: Safari's one native pan is the only motion,
-   the suggestions panel tracks the map by live geometry
-   only, and pacAlignMap is gated off for the whole session
-   (see its note). Completion advances (a finished pick) are
-   a different path and are untouched. */
 (function () {
   var pacIds = ["qPickup", "qDropoff", "qStop"];
   var pacActive = null, pacSig = "", pacTimer = 0, pacTyping = false;
@@ -2878,25 +2257,6 @@ function maybeDefaultPickupFromLocation() {
     if (!vv || !pacActive) return;
     var pac = pacOpen(); if (!pac) return;
     var need = pac.scrollHeight || 230;
-    /* The map stays visible while typing (FIX-6, user
-       2026-11-19 05:11 MST): the popup opens BELOW the map's
-       bottom edge, never over it, so the map and its route line
-       stay on screen from the first letter to the pick. The
-       edge is read live on every fit (it moves as the page
-       scrolls and the keyboard settles) and rides in the fit
-       signature. When the map has scrolled off the top there
-       is nothing left to cover, and the popup takes the
-       viewport top as before.
-       FIX-9 (2026-11-19): the anchor condition below used to
-       give up whenever less than 140px remained under the
-       map — exactly the keyboard-open geometry — and fall
-       back to the viewport-top pin, which put the list OVER
-       the map while the owner typed "Airp" (his recording).
-       The anchor now holds whenever the map's bottom edge is
-       inside the visual viewport with at least ~56px below
-       it; the height caps (space to the viewport bottom,
-       then the field cap) keep the list readable, tappable
-       and above the keyboard. */
     var topBase = Math.round(vv.offsetTop) + 10;
     var top = topBase;
     var mapEl = document.getElementById("qMap");
@@ -2906,11 +2266,6 @@ function maybeDefaultPickupFromLocation() {
     }
     var avail = Math.round(vv.offsetTop + vv.height) - top - 10;
     var maxH = Math.max(56, Math.min(need, avail));
-    /* The field being typed in stays visible too (FIX-7, user
-       2026-11-19 06:50 MST): the popup never covers the active
-       field — its height is capped so its bottom edge stops
-       above the field (90px floor so the list stays usable
-       when space is truly tight). */
     if (pacActive && pacActive.getBoundingClientRect) {
       try {
         var fTop = Math.round(vv.offsetTop + pacActive.getBoundingClientRect().top) - 6;
@@ -2930,22 +2285,7 @@ function maybeDefaultPickupFromLocation() {
     pac.style.overflowY = "auto";
     pac.style.marginTop = "0";
   }
-  /* The map stays IN the visible area while typing (FIX-7,
-     user 2026-11-19 06:50 MST): with the keyboard open, iOS
-     scrolls the focused field into view, which can push the
-     map off the top of the visual viewport even though the
-     suggestions sit below it. While an address field is
-     active, if the map's top edge has risen above the visual
-     viewport's top edge, scroll back just enough to restore
-     it — never the other way, never when not typing. */
   function pacAlignMap() {
-    /* FIX-9: inert while typing (see the IIFE header note).
-       The FIX-7 restoration under this gate mixed coordinate
-       systems mid keyboard-animation and its instant scrollTo
-       fought Safari's pan on every visualViewport event —
-       the recorded bounce. It stays in the code for the
-       record; a typing session, the only context that ever
-       called it, no longer lets it scroll. */
     if (pacTyping) return;
     if (!pacActive) return;
     var vv = window.visualViewport;
@@ -2986,9 +2326,6 @@ window.__qzInitMaps = function () {
     mapsReady = true;
     var el = $("qMap");
     if (el) {
-      /* Fresh load: Denver downtown and the metro area, wide
-         framing, no pin. Route framing takes over only once
-         both addresses are picked. */
       gMap = new google.maps.Map(el, {
         center: mkLatLng(BBL_DEFAULT_CENTER.lat, BBL_DEFAULT_CENTER.lng),
         zoom: BBL_DEFAULT_ZOOM,
@@ -3020,23 +2357,6 @@ setTimeout(function () { if (!mapsReady) qzMapsFailed(); }, 10000);
   qzFlightSync();
   refreshFlightFields();
 })();
-
-/* ---------- pricing snapshot integrity + self-heal ----------
-   The page and bbl-pricing.js are cached DIFFERENTLY on the
-   rider's phone: this page is always-fresh, the pricing file is
-   a cache-first asset in the host's service worker (and only
-   max-age=0 at the CDN). On 2026-11-18 the owner's phone paired
-   this page with the Nov 17 pricing snapshot — no priceRide, no
-   mountainRuleFor — and pricing wedged invisibly: the geometry
-   quote died in its guard and priceRoute threw inside the route
-   callback, leaving "Calculating your fare..." / "Pricing..."
-   forever. So the snapshot is now verified, not trusted: the
-   script tag pins bbl-pricing.js?v=<stamp> (a URL no cache
-   holds), and this check verifies the stamp + every pricing
-   function and field the page calls. A mismatch buys ONE
-   cache-busted reload; success re-points FARE_CONFIG and
-   re-prices, failure is stated plainly on the fare line
-   (pricingBroken) instead of wedging. */
 var PRICING_STAMP_EXPECTED = "2026-11-22-build20";
 var pricingBroken = false;
 function pricingSnapshotOk(P) {
@@ -3069,12 +2389,6 @@ function healPricing() {
 if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
 </script>
 <script>
-/* BBL preview identity runtime. One contained block, added to the XYZ
-   preview pages only. It reads the share-link identity (?co= owner= ph=
-   em= veh= logo=), length-caps every value, and renders values as PLAIN TEXT
-   only (textContent / attribute writes, never innerHTML). With no link
-   parameters it renders the Boulder Black Line identity. Fare parameters
-   are never read: pricing stays exactly Boulder's. */
 (function () {
   var DEF = { co: "Boulder Black Line", owner: "Boulder Black Line", ph: "(720) 326-4652", em: "boulderblack1@gmail.com", veh: "black-suv" };
   var CAP = { co: 60, owner: 60, ph: 32, em: 80 };
@@ -3086,9 +2400,6 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
   ID.icon = (q.icon === "1");
   ID.look = (q.look === "app");
   window.__bblId = ID;
-  /* Propagate the identity to the other preview pages (the pages are
-     separate documents; the share-link identity would otherwise be lost
-     on the first tap). Only the five keys, only same-site preview links. */
   var LINKS = { "/": 1, "/index.html": 1, "/owner.html": 1, "/coverage.html": 1, "/privacy.html": 1, "/terms.html": 1 };
   function carryAll() {
     var as = document.querySelectorAll("a[href]");
@@ -3124,13 +2435,6 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
       });
     }
     subText(document.body);
-    /* Wordmark: the brand name is split across nodes ("Boulder " + a span
-       "Black Line"), so the full-name pass cannot see it. Rebuild
-       the wordmark from its own parts wearing the link company: the
-       leading word becomes the company's first word and the span keeps
-       the remainder of the company name when it reads like the original
-       short name, else the full company name. Plain text via
-       textContent-built nodes only. */
     var brands = document.querySelectorAll("a.brand, .brand");
     for (var bi = 0; bi < brands.length; bi++) {
       var b = brands[bi];
@@ -3160,19 +2464,8 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
     }
     var meta = document.querySelector('meta[name="description"]');
     if (meta) { var c = meta.getAttribute("content") || ""; var nc = c.split("Boulder Black Line").join(co).split("(720) 326-4652").join(ph).split("boulderblack1@gmail.com").join(em); if (nc !== c) meta.setAttribute("content", nc); }
-    /* Owner name: the set keeps exactly one owner-name position, the
-       owner-page sign-in heading (marked data-bbl-owner at build time).
-       Where a page has no such slot the value is carried, not shown. */
     var os = document.querySelectorAll("[data-bbl-owner]");
     for (var j = 0; j < os.length; j++) { if (os[j].textContent !== owner) { os[j].textContent = owner; changed = true; } }
-    /* Logo tile: when the share link carries logo=1, the company
-       initials (the first letters of the first two words of the
-       company name) appear in a black tile with gold letters next to
-       the header wordmark, and the same tile takes the footer emblem
-       spot instead of the crest image. Styled text only, written
-       through textContent; no image is created or loaded. When the
-       logo is off or absent from the link this block does not run
-       and the page renders exactly as before. */
     if (ID.logo) {
       var ini = "";
       var iws = co.split(/\s+/).filter(Boolean);
@@ -3207,15 +2500,6 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
         if (ftile.textContent !== ini) { ftile.textContent = ini; changed = true; }
       }
     }
-    /* Custom home screen icon: when the share link carries icon=1, the
-       page draws its own home screen icon for this visit only: a
-       full-bleed black square with the company initials in bold white,
-       drawn on a canvas and pointed to by the apple-touch-icon and the
-       192 and 512 icon links, plus a per-prospect manifest built as a
-       blob. Nothing is uploaded or stored, and no file is created. When
-       icon is off or absent from the link this block does not run and
-       the static BBL icon serves exactly as before. Where a browser
-       refuses a blob manifest, the static manifest link stays. */
     if (ID.icon && !window.__bblIconDone) {
       window.__bblIconDone = true;
       try {
@@ -3256,19 +2540,9 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
         } catch (e2) {}
       } catch (e) {}
     }
-    /* Vehicle block (quote page): the default Black SUV vehicle photo
-       is baked into this page itself and the name and description are
-       the static ones, so a Default visit paints the block at once and
-       never fetches the registry. A worn custom set is loaded from the
-       registry once; while it loads the block shows a skeleton (the
-       veh-pending class was set in the head, before first paint), and
-       if the registry cannot be reached, or the set is missing from
-       it, the description says so in plain words instead of the block
-       failing silently or leaving the default photo standing. */
     if (!window.__bblQVehDone) {
       window.__bblQVehDone = true;
       if (ID.veh === DEF.veh) {
-        /* Default set: baked photo, static name and description. */
       } else fetch("/bbl-vehicles.json").then(function (r) { return r.json(); }).then(function (reg) {
         var img = document.getElementById("qVehImg"), nm = document.getElementById("qVehName"), ds = document.getElementById("qVehDesc");
         if (!img) { document.documentElement.classList.remove("veh-pending"); return; }
@@ -3281,12 +2555,6 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
           if (nm && ID.veh !== DEF.veh && set.label) nm.textContent = set.label.replace(/\s*\(generated\)\s*$/, "");
           if (ds && set.scenes && set.scenes.vehicle) ds.textContent = set.scenes.vehicle;
           else if (ds) ds.textContent = "";
-          /* Scene gallery (owner order Nov 7, 2026): every scene photo
-             of the worn set under the vehicle block, first three slots
-             in scene order, then the rest in registry order. Service
-             card photos are excluded - they belong to the main preview
-             page. One card per scene with its label under it; a scene
-             with no photo is skipped, never a broken card. */
           var gal = document.getElementById("qVehGallery");
           if (gal && set.images) {
             while (gal.firstChild) gal.removeChild(gal.firstChild);
@@ -3330,13 +2598,6 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
 </script>
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBcOFR4VbAcSn5Q0my5deeEz7JwLZOxiaI&libraries=places&callback=__qzInitMaps&loading=async" async defer></script>
 <script>
-/* BBL Back to edit (Raju order Nov 6, 2026). Runs only when the URL carries
-   edit=1. The admin panel opens previews in a new tab (target=_blank on the
-   Open buttons), so this tab has a single-entry history and window.close()
-   returns him to the panel tab. If the browser refuses the close, the tab
-   navigates to the admin page instead. The admin has no hash deep link for
-   the BBL panes, so the fallback is the plain admin page. The edit flag is
-   never copied anywhere by this block: it is not added to any link. */
 (function () {
   try {
     var q = new URLSearchParams(window.location.search);
@@ -3367,10 +2628,6 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
 
 <script>
 "use strict";
-/* Escalade ESV slideshow (user order 2026-11-17): five photos,
-   auto-advance with swipe / arrow / dot navigation. Auto-advance is
-   off under prefers-reduced-motion and pauses on hover, focus and
-   touch. Self-contained: if the markup is absent it does nothing. */
 (function () {
   var track = document.getElementById("qShowTrack");
   if (!track) return;
@@ -3415,36 +2672,12 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
 </script>
 
 <script>
-/* Load & scroll motion (user, 2026-11-18 06:12 MST): skeleton
-   handover and reversible scroll fade — the reference page's
-   v3.10.1708 mechanisms mirrored (see the style block above).
-   The map has NO camera animation: it is created at its resting
-   view (Denver center, zoom 10) and never moves on load, exactly
-   like the reference page. A zoom-in landing shipped in the
-   06:12 round as a visual equivalent and was REMOVED later the
-   same day (map-load fix, 2026-11-18): the user's phone
-   recording showed the skeleton handing over to a whole-Front-
-   Range zoom-8 view that then drifted for ~2s with grey,
-   not-yet-fetched tiles along one edge — the opposite of the
-   reference page's instant, settled load. With no flight there
-   is nothing to cancel: the page's own paintMap and the map's
-   touch behaviour are entirely untouched by this script.
-   Existing page functions are hooked only through transparent
-   wrappers that call through unchanged. */
 (function () {
   if (window.__bblLoadFx) return;
   var state = { skel: "shown", landing: "none" };
   window.__bblLoadFx = state;
   var RM = false;
   try { RM = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
-
-  /* ---------- map camera: none (resting view, like the reference) --
-     The map object is created by the page's own maps callback at
-     the resting view; this script never calls setZoom, setCenter
-     or setOptions on it, so the view the skeleton hands over to
-     is the final one. state.landing stays "none". */
-
-  /* ---------- readiness: DOM + map idle / maps failed ---------- */
   var mapIdle = false, mapFailed = false, idleAttached = false;
   function attachIdle(m) {
     if (idleAttached || !m) return; idleAttached = true;
@@ -3469,9 +2702,6 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
   if (typeof baseFail === "function") {
     window.qzMapsFailed = function () { mapFailed = true; return baseFail.apply(this, arguments); };
   }
-  /* Safety net: if the maps callback somehow fired before this
-     script ran, attach the idle hook by polling so the skeleton
-     can still hand over. */
   var huntMs = 0;
   var hunt = setInterval(function () {
     huntMs += 150;
@@ -3481,8 +2711,6 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
       clearInterval(hunt);
     }
   }, 150);
-
-  /* ---------- skeleton handover (reference lattice, mirrored) ---- */
   var skelDone = false, skelT0 = Date.now();
   function doneSkel() {
     if (skelDone) return; skelDone = true; state.skel = "done";
@@ -3501,14 +2729,11 @@ if (!pricingSnapshotOk(window.BBL_PRICING)) healPricing();
   setTimeout(function () { clearInterval(poll); doneSkel(); }, 4000);
   window.addEventListener("load", function () { clearInterval(poll); doneSkel(); });
   window.addEventListener("error", function () { setTimeout(doneSkel, 800); }, true);
-
-  /* ---------- reversible scroll fade (reference, mirrored) ------- */
   try {
     if (!RM && "IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("in"); }
-          else { e.target.classList.remove("in"); }
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
         });
       }, { threshold: 0.08 });
       var seen = new WeakSet();

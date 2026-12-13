@@ -23,6 +23,5 @@
 ## Key pages
 
 - Book a ride: https://boulderblack.com/
-- Coverage map: https://boulderblack.com/coverage
 - Privacy Policy: https://boulderblack.com/privacy
 - Terms of Service: https://boulderblack.com/terms
