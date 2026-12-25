@@ -461,7 +461,7 @@ select.assign-sel{width:auto;min-height:44px;padding:8px 10px;font-size:13.5px;f
   </div>
 </footer>
 
-<script src="bbl-pricing.js"></script>
+<script src="bbl-zips.js"></script><script src="bbl-pricing.js"></script>
 <script>window.__bblAdminMapsReady=false;window.__bblAdminMaps=function(){window.__bblAdminMapsReady=true;if(typeof window.__bblAdminMapsInit==="function")window.__bblAdminMapsInit()};window.gm_authFailure=function(){window.__bblAdminMapsFailed=true};</script>
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBcOFR4VbAcSn5Q0my5deeEz7JwLZOxiaI&libraries=places&callback=__bblAdminMaps&loading=async" async defer></script>
 <script>
@@ -1618,8 +1618,8 @@ function scComputeGeo() {
   } catch (e) { scGeoQuote = null; }
 }
 /* Hourly eligibility — the booking page's hourlyBlock, verbatim
-   logic: both places picked, the snapshot decides the pair; one
-   place picked, that endpoint alone can already settle it. */
+   logic: both places picked, the snapshot decides the pair. One
+   place alone never blocks hourly. */
 function scHourlyBlock() {
   var p = scPlaces.pickup, d = scPlaces.dropoff;
   if (!p && !d) return null;
@@ -1635,12 +1635,6 @@ function scHourlyBlock() {
     if (e.reason === "venue") return { kind: "venue", stadium: e.stadium };
     return { kind: "gate" };
   }
-  var one = p || d;
-  var mz = P.mountainZoneOf(one.lat, one.lng, one.address || "");
-  if (mz) return { kind: "flat", mountain: { name: mz.name, flat: mz.flat, amount: mz.flat } };
-  var sz = P.stadiumZoneOf(one.lat, one.lng, one.address || "");
-  if (sz) return { kind: "venue", stadium: { name: sz.name } };
-  if (!P.endpointCovered(one.lat, one.lng, one.address || "")) return { kind: "gate" };
   return null;
 }
 function scEnforceHourly() {
