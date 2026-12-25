@@ -1,0 +1,73 @@
+/* Dec 24 2026 (Raju: "make sure you check those pages, admin login page, and are
+   updated as the main site"): the admin, privacy, terms and 404 pages wear the
+   look of the new front page. Paint only: no element, id or script changes.
+   Loaded last in the head, so it wins over each page's own older styles. */
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface2:#f3f5f6; --ink:#14171a; --ink2:#4a5157; --muted:#5b636a;
+  --line:#dde0e3; --amber:#14171a; --amber-strong:#1d4d3b; --amber-soft:#e9f1ed; --dark:#0c0c0d; --dark2:#17181a;
+  --red:#a3271d; --red-bg:#fbefee; --green:#1d6b45; --green-bg:#e9f4ee;
+  --radius:12px; --shadow:0 12px 32px rgba(20,23,26,.10); --on-main:#ffffff; --main-press:#2d3338;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c0c0d; --surface:#17181a; --surface2:#222427; --ink:#f4f6f7; --ink2:#cdd3d8; --muted:#a9b0b7;
+    --line:#363a3e; --amber:#f4f6f7; --amber-strong:#8fd3b5; --amber-soft:#16291f; --dark:#0c0c0d; --dark2:#17181a;
+    --red:#ff9a8e; --red-bg:#331a17; --green:#8fd3b5; --green-bg:#16291f;
+    --shadow:0 12px 32px rgba(0,0,0,.5); --on-main:#14171a; --main-press:#d9dde0;
+  }
+}
+body{font-family:"Libre Franklin",system-ui,sans-serif}
+h1,h2,h3,.disp,.doc h1,.doc h2{font-family:"Libre Franklin",system-ui,sans-serif;font-weight:600;letter-spacing:-.016em;line-height:1.2}
+.doc h1{font-size:clamp(28px,5vw,38px)}
+h2.sec{font-weight:600;font-size:clamp(24px,4vw,32px)}
+b,strong,label.flabel{font-weight:600}
+::selection{background:#1d4d3b;color:#fff}
+:focus-visible{outline:2px solid var(--amber-strong)}
+
+/* header: the front page's black bar with the wordmark */
+header.site{background:#0c0c0d;border-bottom:1px solid #2b2e32;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav{min-height:60px;justify-content:flex-start}
+@media(max-width:760px){.nav{padding-top:0;padding-bottom:0}}
+.brand,.brand span{color:#fff;font-family:"Libre Franklin",system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
+.brand .bbl-mark{display:block;height:24px;width:auto;color:#fff}
+/* the wordmark stands in for the text; a page opened under another company name swaps the text back in and drops the wordmark */
+.brand:has(.bbl-mark){font-size:0}.brand:has(.bbl-mark) span,.brand:has(.bbl-mark) small{display:none}
+.home-link{color:#fff;font-weight:600}
+header.site :focus-visible{outline-color:#fff}
+.role-badge{border-radius:6px;background:#1d4d3b;color:#fff;font-weight:600}
+
+/* buttons, fields, cards */
+.btn{border-radius:8px;font-weight:600;min-height:52px}
+header.site .btn,.backpill,.btn.backpill{min-height:44px}
+.btn-amber{background:var(--amber);color:var(--on-main)}
+.btn-amber:hover{background:var(--main-press)}
+.btn-ghost{background:var(--surface);border-color:#b9bfc4;color:var(--ink)}
+@media (prefers-color-scheme: dark){.btn-ghost{border-color:#5b6167}}
+input,select,textarea{border:1px solid #c4c9ce;border-radius:8px}
+@media (prefers-color-scheme: dark){input,select,textarea{border-color:#5b6167}}
+input[type=checkbox],input[type=radio]{accent-color:#1d4d3b}
+.auth-card,.panel,.owner-row{border-radius:12px}
+.mini-btn{border-radius:8px;font-weight:600;border-color:#b9bfc4}
+@media (prefers-color-scheme: dark){.mini-btn{border-color:#5b6167}}
+.mini-btn.danger-btn{border-color:var(--red)}
+.status{border-radius:6px;font-weight:600;letter-spacing:.03em;background:var(--surface2);color:var(--ink)}
+.status.go{background:var(--green-bg);color:var(--green)}
+.note,.msg{border-radius:8px}
+.kicker{color:var(--ink2);letter-spacing:.06em;font-weight:600}
+.tl .dot{background:var(--amber-strong)}
+
+/* the tab bar takes the front page's two-way switch */
+.tabbar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabbar-in,.auth-tabs{border:0;border-radius:8px;padding:3px}
+.tabbar-in button,.auth-tabs button{border-radius:6px;font-weight:600;color:var(--ink2)}
+.tabbar-in button.on,.auth-tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(20,23,26,.18)}
+@media (prefers-color-scheme: dark){.tabbar-in button.on,.auth-tabs button.on{background:#3a3e43;color:#fff}}
+
+/* footer and the call bar */
+footer{background:#0c0c0d;color:#c3c9ce;border-top:1px solid #2b2e32}
+footer h3{color:#fff;font-weight:600} footer a{color:#fff}
+.fine,footer .fine{border-top-color:#2b2e32;color:#a9afb5}
+.foot-crest{margin:0;text-align:left}
+.foot-crest .bbl-mark{height:24px;width:auto;color:#fff;margin-bottom:14px}
+.bbl-callbar{background:#fff!important;border-top:1px solid #dde0e3;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))!important}
+.bbl-callbar a{background:#fff!important;color:#14171a!important;border:1px solid #b9bfc4!important;border-radius:8px;font-weight:600}
